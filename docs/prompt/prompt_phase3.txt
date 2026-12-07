@@ -1,0 +1,47 @@
+# Phase 3: メモ一覧 + CRUD
+
+## 前提
+- Phase 2 が完了していること
+- docs/specifications/specification.md と docs/specifications/design.md を参照すること
+
+## タスク
+
+### 3.1 メモカード
+- `lib/widgets/memo_card.dart`: MemoCard ウィジェット
+  - 題名、サブタイトル、作成日、更新日を表示
+  - タップでメモを選択
+  - 長押しでコンテキストメニュー（題名変更、削除）
+  - 各ファイル 100 行以内
+
+### 3.2 メモ一覧画面
+- `lib/screens/memo_list_screen.dart`: MemoListScreen
+  - メモ一覧の ListView
+  - ソート切り替え（更新日降順 / 作成日降順 / 題名順）
+  - 「新規メモ」ボタン
+  - 題名のインライン編集
+  - 削除（ソフトデリート）+ 確認ダイアログ
+  - ゴミ箱表示/非表示の切替
+  - ゴミ箱からの復元・完全削除
+  - 各ファイル 100 行以内
+
+### 3.3 ホーム画面の更新
+- `lib/screens/home_screen.dart` を更新
+  - AppBar に「メモ一覧」ボタンを追加
+  - メモ一覧 ↔ エディタ の切替
+  - 各ファイル 100 行以内
+
+### 3.4 プロバイダの更新
+- `lib/providers/memo_provider.dart` を更新
+  - memoList の更新、ソート、ゴミ箱操作
+  - 各ファイル 100 行以内
+
+### 3.5 サービスの更新
+- `lib/services/memo_service.dart` を更新
+  - ソート、ゴミ箱操作のメソッド追加
+  - 各ファイル 100 行以内
+
+## 検証
+- `flutter analyze` がエラーなし
+- メモの作成・一覧表示・選択・題名変更・削除・復元が動作すること
+- ソート切り替えが動作すること
+- ゴミ箱からの復元・完全削除が動作すること

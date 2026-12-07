@@ -1,0 +1,49 @@
+# Phase 5: インポート/エクスポート + 設定
+
+## 前提
+- Phase 4 が完了していること
+- docs/specifications/specification.md と docs/specifications/design.md を参照すること
+
+## タスク
+
+### 5.1 インポート/エクスポートサービス
+- `lib/services/import_export_service.dart`: ImportExportService クラス
+  - exportJson(memo, file): JSON 形式でエクスポート
+  - exportText(memo, file): 純粋テキストでエクスポート
+  - importJson(file): JSON からインポート
+  - importText(file): テキストからインポート
+  - 各ファイル 100 行以内
+
+### 5.2 設定画面
+- `lib/screens/settings_screen.dart`: SettingsScreen
+  - 罫線表示/非表示
+  - 罫線色（色ピッカー）
+  - 罫線太さ（1px / 2px / 3px）
+  - デフォルトフォントサイズ
+  - テーマ（ライト / ダーク / システム）
+  - 言語切替（日本語 / 英語）
+  - インポート/エクスポートボタン
+  - 各ファイル 100 行以内
+
+### 5.3 設定プロバイダ
+- `lib/providers/settings_provider.dart`: SettingsProvider
+  - AppSettings の読み込み・更新
+  - テーマ・言語の適用
+  - 各ファイル 100 行以内
+
+### 5.4 ホーム画面の更新
+- `lib/screens/home_screen.dart` を更新
+  - AppBar に「設定」ボタンを追加
+  - 各ファイル 100 行以内
+
+### 5.5 アプリ設定の更新
+- `lib/app.dart` を更新
+  - テーマモードの適用
+  - 各ファイル 100 行以内
+
+## 検証
+- `flutter analyze` がエラーなし
+- JSON / テキストのエクスポート・インポートが動作すること
+- 設定変更が即座に反映されること
+- テーマ切替が動作すること
+- 罫線の色・太さ・表示/非表示が動作すること

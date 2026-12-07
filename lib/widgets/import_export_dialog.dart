@@ -1,0 +1,86 @@
+import 'dart:convert';
+import 'package:file_picker/file_picker.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
+import '../providers/memo_provider.dart';
+import '../services/import_export_service.dart';
+import '../services/memo_exporter.dart';
+
+/// インポート/エクスポートダイアログ
+Future<void> showImportExportDialog(BuildContext context) {
+  return showDialog(
+    context: context,
+    builder: (ctx) => const _ImportExportDialog(),
+  );
+}
+
+class _ImportExportDialog extends StatelessWidget {
+  const _ImportExportDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final memo = context.read<MemoProvider>().currentMemo;
+    return AlertDialog(
+      title: Text(l10n.importExport),
+      content: SizedBox(
+        width: 320,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (memo != null) ...[
+              _buildButton(context, Icons.file_download, l10n.exportJson,
+                  () => MemoExporter().exportJson(memo)),
+              const SizedBox(height: 8),
+              _buildButton(context, Icons.description, l10n.exportText,
+                  () => MemoExporter().exportText(memo)),
+              const SizedBox(height: 8),
+            ],
+            _buildButton(context, Icons.file_upload, l10n.import,
+                () => _import(context)),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.close),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildButton(BuildContext context, IconData icon, String label,
+      VoidCallback onPressed) {
+    return SizedBox(
+      width: double.infinity,
+      height: 40,
+      child: FilledButton.tonalIcon(
+        icon: Icon(icon),
+        label: Text(label),
+        onPressed: onPressed,
+      ),
+    );
+  }
+
+  Future<void> _import(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final files = await FilePicker.pickFiles(dialogTitle: l10n.selectFile);
+    if (files.isEmpty) return;
+    final service = ImportExportService();
+    for (final file in files) {
+      final bytes = await file.readAsBytes();
+      final content = utf8.decode(bytes);
+      final memo = file.name.endsWith('.json')
+          ? service.importJson(content)
+          : service.importText(content);
+      final updated = memo.copyWith(
+        title: file.name,
+        subtitle: file.path ?? '',
+      );
+      if (!context.mounted) return;
+      await context.read<MemoProvider>().importMemo(updated);
+    }
+  }
+}

@@ -1,0 +1,49 @@
+# Phase 4: 検索 + 置換
+
+## 前提
+- Phase 3 が完了していること
+- docs/specifications/specification.md と docs/specifications/design.md を参照すること
+
+## タスク
+
+### 4.1 検索サービス
+- `lib/services/search_service.dart`: SearchService クラス
+  - findNext(text, fromIndex, {caseSensitive}): カーソル位置から前方検索
+  - findPrevious(text, fromIndex, {caseSensitive}): カーソル位置から後方検索
+  - replaceAll(text, query, replacement): 全置換
+  - 各ファイル 100 行以内
+
+### 4.2 検索バー
+- `lib/widgets/search_bar.dart`: SearchBar ウィジェット
+  - 検索テキスト入力
+  - 前方（↓）/ 後方（↑）検索ボタン
+  - 置換テキスト入力
+  - 1件置換 / 全置換ボタン
+  - 大文字小文字区別オプション
+  - 検索結果カウント表示
+  - 閉じるボタン
+  - 各ファイル 100 行以内
+
+### 4.3 エディタ画面の更新
+- `lib/screens/editor_screen.dart` を更新
+  - 検索バーの表示/非表示
+  - 検索結果のハイライト
+  - カーソル位置の移動
+  - 各ファイル 100 行以内
+
+### 4.4 プロバイダの更新
+- `lib/providers/editor_provider.dart` を更新
+  - 検索状態（isSearching, searchQuery, searchDirection）の管理
+  - 各ファイル 100 行以内
+
+### 4.5 テキストユーティリティ
+- `lib/utils/text_utils.dart`: テキストユーティリティ
+  - 検索結果のハイライト用 Span 生成
+  - 各ファイル 100 行以内
+
+## 検証
+- `flutter analyze` がエラーなし
+- 前方/後方検索がカーソル位置から正しく動作すること
+- 置換（1件/全件）が正しく動作すること
+- 大文字小文字区別オプションが動作すること
+- 検索結果がハイライト表示されること

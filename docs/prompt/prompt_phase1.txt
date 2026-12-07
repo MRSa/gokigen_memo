@@ -1,0 +1,79 @@
+# Phase 1: プロジェクト初期化 + データ層
+
+## 前提
+- docs/specifications/specification.md と docs/specifications/design.md を参照すること
+- Flutter 3.x 最新安定版を使用
+- ターゲット: Android, Web, Windows, Linux
+
+## タスク
+
+### 1.1 プロジェクト作成
+- `flutter create --org com.gokigen --project-name gokigen_memo .` を実行
+- Android, Web, Windows, Linux のプラットフォームを有効化
+- pubspec.yaml に以下の依存関係を追加:
+  - drift, drift_dev (dev), sqlite3_flutter_libs, sqlite3 (Web 用)
+  - path_provider
+  - provider
+  - uuid
+  - intl
+  - flutter_localizations
+  - file_picker
+  - flutter_colorpicker
+  - build_runner (dev)
+
+### 1.2 モデルクラス
+- `lib/models/memo.dart`: Memo クラス（仕様書 §5 参照）
+- `lib/models/app_settings.dart`: AppSettings クラス（仕様書 §5 参照）
+- 各ファイル 100 行以内
+
+### 1.3 データベース定義
+- `lib/data/app_database.dart`: Drift DB 定義
+  - Memos テーブル: id, title, subtitle, description, content, createdAt, updatedAt, isDeleted, deletedAt
+  - Settings テーブル: key, value (JSON 文字列)
+  - 各ファイル 100 行以内
+- `flutter pub run build_runner build` でコード生成を実行
+
+### 1.4 DAO
+- `lib/data/memo_dao.dart`: MemoDao クラス
+  - getAll, getById, create, update, softDelete, restore, hardDelete, search
+  - 各ファイル 100 行以内
+
+### 1.5 リポジトリ
+- `lib/data/memo_repository.dart`: MemoRepository クラス
+  - DAO をラップし、ビジネスルール（256k 上限チェック等）を適用
+  - getLastEditedMemo: 更新日降順で最初の非削除メモを返す
+  - 各ファイル 100 行以内
+- `lib/data/settings_repository.dart`: SettingsRepository クラス
+  - 設定の読み込み・保存
+  - 各ファイル 100 行以内
+
+### 1.6 サービス層
+- `lib/services/memo_service.dart`: MemoService クラス
+  - createMemo, updateContent (上限チェック), deleteMemo, getLastEditedMemo
+  - 各ファイル 100 行以内
+- `lib/services/auto_save_service.dart`: AutoSaveService クラス
+  - debounce 500ms の自動保存
+  - 各ファイル 100 行以内
+
+### 1.7 ユーティリティ
+- `lib/utils/constants.dart`: 定数定義
+  - kMaxContentLength = 256000
+  - kDefaultFontSize = 16.0
+  - kMinFontSize = 10.0
+  - kMaxFontSize = 32.0
+  - kAutoSaveDebounceMs = 500
+  - 各ファイル 100 行以内
+- `lib/utils/date_formatter.dart`: 日付フォーマット
+  - 各ファイル 100 行以内
+
+### 1.8 エントリポイント
+- `lib/main.dart`: エントリポイント
+  - Provider 設定、DB 初期化
+  - 各ファイル 100 行以内
+- `lib/app.dart`: MaterialApp 設定
+  - 各ファイル 100 行以内
+
+## 検証
+- `flutter analyze` がエラーなし
+- `flutter test` がパス（データ層のユニットテスト）
+- `flutter build web` が成功

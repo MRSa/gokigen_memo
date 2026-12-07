@@ -1,0 +1,55 @@
+# Phase 6: i18n + キーボードショートカット + 仕上げ
+
+## 前提
+- Phase 5 が完了していること
+- docs/specifications/specification.md と docs/specifications/design.md を参照すること
+
+## タスク
+
+### 6.1 i18n 対応
+- `lib/l10n/app_en.arb`: 英語リソース
+- `lib/l10n/app_ja.arb`: 日本語リソース
+- `l10n.yaml` を作成
+- 全 UI 文字列を ARB ファイルに集約
+- `flutter gen-l10n` でコード生成
+- 設定画面で言語切替が動作すること
+- システム言語に従う（既定）
+
+### 6.2 キーボードショートカット
+- `lib/utils/shortcuts.dart`: ショートカット定義
+  - Ctrl+N: 新規メモ
+  - Ctrl+F: 検索
+  - Ctrl+H: 置換
+  - Ctrl+S: 手動保存
+  - Ctrl+Z: Undo
+  - Ctrl+Y / Ctrl+Shift+Z: Redo
+  - Ctrl+Delete: メモ削除
+  - Ctrl+Plus / Ctrl+Minus: フォントサイズ増減
+  - 各ファイル 100 行以内
+- `lib/screens/home_screen.dart` を更新
+  - Shortcuts + Actions ウィジェットで登録
+  - 各ファイル 100 行以内
+
+### 6.3 Undo/Redo 確認
+- TextEditingController の標準 Undo/Redo が動作することを確認
+- 必要に応じてカスタム Undo/Redo を実装
+
+### 6.4 最終仕上げ
+- 全ファイルが 100 行以内であることを確認
+- `flutter analyze` がエラーなし
+- 全プラットフォーム（Android, Web, Windows, Linux）でビルド成功
+- 基本的な E2E フローの確認:
+  1. 起動 → メモ入力 → 自動保存
+  2. メモ一覧 → 新規作成 → 題名変更 → 削除 → 復元
+  3. 検索 → 置換
+  4. エクスポート → インポート
+  5. 設定変更（罫線、フォント、テーマ、言語）
+  6. キーボードショートカット
+
+## 検証
+- `flutter analyze` がエラーなし
+- `flutter build web` が成功
+- `flutter build apk` が成功
+- `flutter build windows` が成功
+- `flutter build linux` が成功
+- 全 E2E フローが動作すること

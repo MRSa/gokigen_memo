@@ -1,0 +1,67 @@
+# Phase 2: 基本エディタ + 永続化
+
+## 前提
+- Phase 1 が完了していること
+- docs/specifications/specification.md と docs/specifications/design.md を参照すること
+
+## タスク
+
+### 2.1 罫線付きテキストフィールド
+- `lib/widgets/ruled_text_field.dart`: RuledTextField ウィジェット
+  - CustomPainter で横罫線を描画
+  - 罫線間隔 = フォントサイズ × 1.5（行間隔）
+  - 罫線色・太さは AppSettings から取得
+  - 罫線表示/非表示は AppSettings.showRuledLines で制御
+  - TextEditingController を外部から受け取る
+  - 各ファイル 100 行以内
+
+### 2.2 フォントサイズ操作
+- `lib/widgets/font_size_control.dart`: FontSizeControl ウィジェット
+  - A- / A+ ボタンで 10pt〜32pt の範囲で 1pt 単位変更
+  - 現在サイズを表示
+  - 各ファイル 100 行以内
+
+### 2.3 文字数表示
+- `lib/widgets/char_count_indicator.dart`: CharCountIndicator ウィジェット
+  - 現在文字数 / 256,000 字 を表示
+  - 上限の 90% 以上で警告色（オレンジ）
+  - 上限到達でエラー色（赤）
+  - 各ファイル 100 行以内
+
+### 2.4 メタデータ編集
+- `lib/widgets/memo_meta_editor.dart`: MemoMetaEditor ウィジェット
+  - 題名（必須）、サブタイトル（任意）、説明（任意）の入力
+  - 各ファイル 100 行以内
+
+### 2.5 エディタ画面
+- `lib/screens/editor_screen.dart`: EditorScreen
+  - RuledTextField + MemoMetaEditor + FontSizeControl + CharCountIndicator
+  - 自動保存（AutoSaveService）
+  - 256k 超過時の警告ダイアログ
+  - 各ファイル 100 行以内
+
+### 2.6 確認ダイアログ
+- `lib/widgets/confirm_dialog.dart`: ConfirmDialog ウィジェット
+  - 削除確認、256k 超過警告等に使用
+  - 各ファイル 100 行以内
+
+### 2.7 ホーム画面
+- `lib/screens/home_screen.dart`: HomeScreen
+  - Scaffold: AppBar + EditorScreen
+  - 起動時に getLastEditedMemo で直前のメモを表示
+  - メモが存在しない場合は新規作成
+  - 各ファイル 100 行以内
+
+### 2.8 プロバイダ
+- `lib/providers/editor_provider.dart`: EditorProvider
+  - fontSize, isSearching, searchQuery の管理
+  - 各ファイル 100 行以内
+- `lib/providers/memo_provider.dart`: MemoProvider
+  - currentMemo, memoList の管理
+  - 各ファイル 100 行以内
+
+## 検証
+- `flutter analyze` がエラーなし
+- `flutter run -d chrome` で起動し、テキスト入力・自動保存・フォントサイズ変更が動作すること
+- 256k 文字入力時に警告が表示されること
+- 再起動時に直前のメモが表示されること
