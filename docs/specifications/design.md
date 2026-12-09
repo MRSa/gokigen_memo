@@ -94,8 +94,9 @@ lib/
 │   └── settings_screen.dart           # 設定画面 (~26行)
 │
 ├── widgets/
-│   ├── ruled_text_field.dart          # 罫線付きテキストフィールド (~49行)
-│   ├── ruled_line_painter.dart        # 罫線 CustomPainter (~30行)
+│   ├── ruled_text_field.dart          # 罫線付きテキストフィールド (~102行)
+│   ├── ruled_line_painter.dart        # 罫線 CustomPainter (~39行)
+│   ├── ruled_line_metrics.dart        # 罫線と文字のレイアウト共通値管理 (~61行)
 │   ├── memo_card.dart                 # メモ一覧カード (~74行)
 │   ├── memo_list_panel.dart           # メモ一覧パネル（横折り畳み） (~98行)
 │   ├── memo_list_actions.dart         # メモ一覧アクション (~70行)
@@ -356,10 +357,19 @@ class EditorScreen extends StatefulWidget {
 
 ```dart
 // widgets/ruled_text_field.dart
-class RuledTextField extends StatelessWidget {
+class RuledTextField extends StatefulWidget {
   // 罫線付きテキストエディタ
+  // RuledLineMetrics でフォントサイズ・行間・上端・スクロール量を共通管理
   // CustomPaint (RuledLinePainter) で罫線を描画
   // highlightRanges で検索ハイライト
+}
+```
+
+```dart
+// widgets/ruled_line_metrics.dart
+class RuledLineMetrics extends ChangeNotifier {
+  // 罫線と文字のレイアウト共通値（fontSize, lineHeight, topPadding, scrollOffset）
+  // を単一の情報源として管理する
 }
 ```
 
@@ -526,6 +536,7 @@ main.dart
         │     │     ├── widgets/memo_list_panel.dart
         │     │     └── screens/editor_screen.dart
         │     │           ├── widgets/ruled_text_field.dart
+        │     │           │     ├── widgets/ruled_line_metrics.dart
         │     │           │     └── widgets/ruled_line_painter.dart
         │     │           ├── widgets/search_bar.dart
         │     │           │     └── widgets/replace_row.dart

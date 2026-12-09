@@ -69,6 +69,13 @@
   "saveAsJson": "JSONとして保存",
   "saveAsText": "テキストとして保存",
   "selectFile": "メモファイルを選択",
+  "exportSuccess": "エクスポートしました",
+  "exportFailed": "エクスポートに失敗しました",
+  "importSuccess": "{count} 件のメモをインポートしました",
+  "@importSuccess": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "importFailed": "インポートに失敗しました",
   "emptyTrash": "ゴミ箱を空にする",
   "emptyTrashConfirmTitle": "ゴミ箱を空にしますか？",
   "emptyTrashConfirmMessage": "ゴミ箱内のメモがすべて完全に削除されます。",

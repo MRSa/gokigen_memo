@@ -31,10 +31,10 @@ class _ImportExportDialog extends StatelessWidget {
           children: [
             if (memo != null) ...[
               _buildButton(context, Icons.file_download, l10n.exportJson,
-                  () => MemoExporter().exportJson(memo)),
+                  () => _export(context, () => MemoExporter().exportJson(memo))),
               const SizedBox(height: 8),
               _buildButton(context, Icons.description, l10n.exportText,
-                  () => MemoExporter().exportText(memo)),
+                  () => _export(context, () => MemoExporter().exportText(memo))),
               const SizedBox(height: 8),
             ],
             _buildButton(context, Icons.file_upload, l10n.import,
@@ -64,23 +64,47 @@ class _ImportExportDialog extends StatelessWidget {
     );
   }
 
+  /// エクスポート処理を実行し、成否を SnackBar で通知する
+  Future<void> _export(BuildContext context, Future<void> Function() action) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await action();
+      messenger.showSnackBar(SnackBar(content: Text(l10n.exportSuccess)));
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.exportFailed)));
+    }
+  }
+
   Future<void> _import(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     final files = await FilePicker.pickFiles(dialogTitle: l10n.selectFile);
     if (files.isEmpty) return;
     final service = ImportExportService();
+    var imported = 0;
     for (final file in files) {
-      final bytes = await file.readAsBytes();
-      final content = utf8.decode(bytes);
-      final memo = file.name.endsWith('.json')
-          ? service.importJson(content)
-          : service.importText(content);
-      final updated = memo.copyWith(
-        title: file.name,
-        subtitle: file.path ?? '',
-      );
-      if (!context.mounted) return;
-      await context.read<MemoProvider>().importMemo(updated);
+      try {
+        final bytes = await file.readAsBytes();
+        final content = utf8.decode(bytes);
+        final memo = file.name.endsWith('.json')
+            ? service.importJson(content)
+            : service.importText(content);
+        final updated = memo.copyWith(
+          title: file.name,
+          subtitle: file.path ?? '',
+        );
+        if (!context.mounted) return;
+        await context.read<MemoProvider>().importMemo(updated);
+        imported++;
+      } catch (_) {
+        // 1ファイルでも失敗したら失敗として通知する
+        if (!context.mounted) return;
+        messenger.showSnackBar(SnackBar(content: Text(l10n.importFailed)));
+        return;
+      }
     }
+    if (!context.mounted) return;
+    messenger.showSnackBar(SnackBar(content: Text(l10n.importSuccess(imported))));
   }
 }

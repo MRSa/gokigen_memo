@@ -69,6 +69,13 @@
   "saveAsJson": "Save as JSON",
   "saveAsText": "Save as Text",
   "selectFile": "Select Memo File",
+  "exportSuccess": "Exported successfully",
+  "exportFailed": "Export failed",
+  "importSuccess": "Imported {count} memo(s) successfully",
+  "@importSuccess": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "importFailed": "Import failed",
   "emptyTrash": "Empty Trash",
   "emptyTrashConfirmTitle": "Empty Trash?",
   "emptyTrashConfirmMessage": "All items in the trash will be permanently deleted.",

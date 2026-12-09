@@ -198,6 +198,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get selectFile => 'メモファイルを選択';
 
   @override
+  String get exportSuccess => 'エクスポートしました';
+
+  @override
+  String get exportFailed => 'エクスポートに失敗しました';
+
+  @override
+  String importSuccess(int count) {
+    return '$count 件のメモをインポートしました';
+  }
+
+  @override
+  String get importFailed => 'インポートに失敗しました';
+
+  @override
   String get emptyTrash => 'ゴミ箱を空にする';
 
   @override

@@ -198,6 +198,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectFile => 'Select Memo File';
 
   @override
+  String get exportSuccess => 'Exported successfully';
+
+  @override
+  String get exportFailed => 'Export failed';
+
+  @override
+  String importSuccess(int count) {
+    return 'Imported $count memo(s) successfully';
+  }
+
+  @override
+  String get importFailed => 'Import failed';
+
+  @override
   String get emptyTrash => 'Empty Trash';
 
   @override
