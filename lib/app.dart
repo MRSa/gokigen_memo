@@ -4,13 +4,17 @@ import 'data/app_database.dart';
 import 'data/memo_dao.dart';
 import 'data/memo_repository.dart';
 import 'data/settings_repository.dart';
+import 'l10n/app_localizations.dart';
 import 'providers/editor_provider.dart';
 import 'providers/memo_provider.dart';
 import 'providers/settings_provider.dart';
-import 'l10n/app_localizations.dart';
 import 'screens/home_screen.dart';
 import 'services/auto_save_service.dart';
 import 'services/memo_service.dart';
+
+/// アプリのタイトル。Localizations がまだない最初のビルドでは
+/// AppLocalizations.of が null になるため、ハードコードの既定値を使う
+const String _kAppTitle = 'gokigen_memo';
 
 Locale? _parseLocale(String? code) {
   if (code == null) return null;
@@ -37,7 +41,7 @@ class GokigenMemoApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final dao = MemoDao(db);
     final memoRepo = MemoRepository(dao);
-    final settingsRepo = SettingsRepository(db);
+    final settingsRepo = SettingsRepository();
     final memoService = MemoService(memoRepo);
 
     return MultiProvider(
@@ -61,7 +65,7 @@ class GokigenMemoApp extends StatelessWidget {
           final mode = _parseThemeMode(settingsProvider.settings.themeMode);
           final locale = _parseLocale(settingsProvider.settings.locale);
           return MaterialApp(
-            title: 'gokigen_memo',
+            title: _kAppTitle,
             themeMode: mode,
             locale: locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,

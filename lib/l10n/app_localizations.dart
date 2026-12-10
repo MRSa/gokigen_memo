@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'gokigen_memo'**
+  /// **'Gokigen Memo'**
   String get appTitle;
 
   /// No description provided for @memoList.
@@ -352,6 +352,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Line Color'**
   String get selectColor;
+
+  /// No description provided for @resetRuledLineColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to Default Color'**
+  String get resetRuledLineColor;
+
+  /// No description provided for @resetSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset All Settings'**
+  String get resetSettings;
+
+  /// No description provided for @resetSettingsConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset All Settings?'**
+  String get resetSettingsConfirmTitle;
+
+  /// No description provided for @resetSettingsConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'All settings will be restored to their defaults.'**
+  String get resetSettingsConfirmMessage;
 
   /// No description provided for @theme.
   ///

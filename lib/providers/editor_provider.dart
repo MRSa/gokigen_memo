@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import '../utils/constants.dart';
 
 class EditorProvider extends ChangeNotifier {
+  /// 編集画面で使用中のフォントサイズ。
+  /// 設定の既定値（[applyDefaultFontSize]）が変更されると設定値でリセットされ、
+  /// それ以降は編集画面ごとの一時変更（A-/A+）として保持される
   double _fontSize = AppConstants.kDefaultFontSize;
   bool _isSearching = false;
   String _searchQuery = '';
@@ -20,6 +23,16 @@ class EditorProvider extends ChangeNotifier {
   String get currentText => _currentText;
   List<TextRange> get highlightRanges => _highlightRanges;
 
+  /// 設定の既定フォントサイズを反映する。
+  /// 編集画面ごとの一時変更（A-/A+）は設定値が変更された時に破棄される
+  void applyDefaultFontSize(double size) {
+    final clamped =
+        size.clamp(AppConstants.kMinFontSize, AppConstants.kMaxFontSize);
+    if (_fontSize == clamped) return;
+    _fontSize = clamped;
+    notifyListeners();
+  }
+
   void setCurrentText(String text) {
     _currentText = text;
   }
@@ -30,19 +43,15 @@ class EditorProvider extends ChangeNotifier {
   }
 
   void increaseFontSize() {
-    if (_fontSize < AppConstants.kMaxFontSize) {
-      _fontSize = (_fontSize + 1).clamp(
-          AppConstants.kMinFontSize, AppConstants.kMaxFontSize);
-      notifyListeners();
-    }
+    _fontSize = (fontSize + 1).clamp(
+        AppConstants.kMinFontSize, AppConstants.kMaxFontSize);
+    notifyListeners();
   }
 
   void decreaseFontSize() {
-    if (_fontSize > AppConstants.kMinFontSize) {
-      _fontSize = (_fontSize - 1).clamp(
-          AppConstants.kMinFontSize, AppConstants.kMaxFontSize);
-      notifyListeners();
-    }
+    _fontSize = (fontSize - 1).clamp(
+        AppConstants.kMinFontSize, AppConstants.kMaxFontSize);
+    notifyListeners();
   }
 
   void setFontSize(double size) {

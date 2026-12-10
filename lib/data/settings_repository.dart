@@ -1,27 +1,26 @@
 import 'dart:convert';
-import 'package:drift/drift.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/app_settings.dart';
-import 'app_database.dart';
 
+/// 設定の永続化リポジトリ（SharedPreferences / プラットフォーム標準の
+/// 設定ストア: Android=SharedPreferences, Web=localStorage, Windows=レジストリ）
 class SettingsRepository {
-  final AppDatabase _db;
   static const _key = 'app_settings';
 
-  SettingsRepository(this._db);
-
   Future<AppSettings> getSettings() async {
-    final row = await (_db.select(_db.appConfig)
-          ..where((s) => s.key.equals(_key)))
-        .getSingleOrNull();
-    if (row == null) return const AppSettings();
-    return AppSettings.fromJson(jsonDecode(row.value));
+    final prefs = await SharedPreferences.getInstance();
+    final json = prefs.getString(_key);
+    if (json == null) return const AppSettings();
+    try {
+      return AppSettings.fromJson(jsonDecode(json) as Map<String, dynamic>);
+    } catch (_) {
+      // 保存データが壊れていた場合は初期設定に戻す
+      return const AppSettings();
+    }
   }
 
   Future<void> saveSettings(AppSettings settings) async {
-    final json = jsonEncode(settings.toJson());
-    await _db.into(_db.appConfig).insert(
-          AppConfigCompanion.insert(key: _key, value: json),
-          mode: InsertMode.insertOrReplace,
-        );
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_key, jsonEncode(settings.toJson()));
   }
 }

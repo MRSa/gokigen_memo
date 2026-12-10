@@ -4,9 +4,6 @@ import 'ruled_line_metrics.dart';
 import 'ruled_line_painter.dart';
 
 /// 罫線付きテキストフィールド（ノート風）
-///
-/// フォントサイズ・行の高さ・上端パディング・スクロール量は
-/// [RuledLineMetrics] で共通管理し、テキストと罫線の表示ずれを防ぐ。
 class RuledTextField extends StatefulWidget {
   const RuledTextField({
     super.key,
@@ -71,7 +68,6 @@ class _RuledTextFieldState extends State<RuledTextField> {
   void dispose() {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
-    _focusNode.removeListener(_onFocusChange);
     _focusNode.dispose();
     _metrics.dispose();
     super.dispose();
@@ -88,6 +84,11 @@ class _RuledTextFieldState extends State<RuledTextField> {
     return AnimatedBuilder(
       animation: _metrics,
       builder: (context, _) {
+        final textStyle = TextStyle(
+          fontSize: _metrics.fontSize,
+          height: _metrics.textHeightMultiplier,
+        );
+
         return CustomPaint(
           painter: RuledLinePainter(
             metrics: _metrics,
@@ -104,13 +105,16 @@ class _RuledTextFieldState extends State<RuledTextField> {
               minLines: 1,
               onChanged: widget.onChanged,
               scrollController: _scrollController,
-              style: TextStyle(
+              style: textStyle,
+              strutStyle: StrutStyle(
                 fontSize: _metrics.fontSize,
                 height: _metrics.textHeightMultiplier,
+                forceStrutHeight: true,
               ),
               decoration: InputDecoration(
                 border: InputBorder.none,
                 filled: false,
+                isDense: true,
                 contentPadding: EdgeInsets.only(top: _metrics.topPadding),
               ),
             ),

@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "gokigen_memo",
+  "appTitle": "Gokigen Memo",
   "memoList": "Memo List",
   "settings": "Settings",
   "search": "Search",
@@ -52,6 +52,10 @@
   "ruledLineColor": "Line Color",
   "ruledLineThickness": "Line Thickness",
   "selectColor": "Select Line Color",
+  "resetRuledLineColor": "Reset to Default Color",
+  "resetSettings": "Reset All Settings",
+  "resetSettingsConfirmTitle": "Reset All Settings?",
+  "resetSettingsConfirmMessage": "All settings will be restored to their defaults.",
   "theme": "Theme",
   "themeMode": "Theme Mode",
   "themeLight": "Light",

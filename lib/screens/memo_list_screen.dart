@@ -19,6 +19,7 @@ class MemoListScreen extends StatelessWidget {
     final memos = provider.showTrash ? provider.trashList : provider.memoList;
     return Column(
       children: [
+        _buildHeader(context, l10n, provider),
         _buildToolbar(context, l10n, provider),
         Expanded(
           child: memos.isEmpty
@@ -35,6 +36,29 @@ class MemoListScreen extends StatelessWidget {
                 ),
         ),
       ],
+    );
+  }
+
+  /// 現在の表示モード（メモ一覧 / ゴミ箱）をタイトルで明示する
+  Widget _buildHeader(
+      BuildContext context, AppLocalizations l10n, MemoProvider provider) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Row(
+        children: [
+          Icon(
+            provider.showTrash ? Icons.delete_outline : Icons.note_outlined,
+            size: 20,
+          ),
+          const SizedBox(width: 8),
+          Text(
+            provider.showTrash ? l10n.trash : l10n.memoList,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+          ),
+        ],
+      ),
     );
   }
 

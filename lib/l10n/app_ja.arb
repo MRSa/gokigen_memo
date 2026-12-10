@@ -1,6 +1,6 @@
 {
   "@@locale": "ja",
-  "appTitle": "gokigen_memo",
+  "appTitle": "ごきげんメモ",
   "memoList": "メモ一覧",
   "settings": "設定",
   "search": "検索",
@@ -52,6 +52,10 @@
   "ruledLineColor": "罫線色",
   "ruledLineThickness": "罫線太さ",
   "selectColor": "罫線色を選択",
+  "resetRuledLineColor": "初期色に戻す",
+  "resetSettings": "すべての設定を初期値に戻す",
+  "resetSettingsConfirmTitle": "すべての設定を初期値に戻しますか？",
+  "resetSettingsConfirmMessage": "すべての設定が初期値に戻されます。",
   "theme": "テーマ",
   "themeMode": "テーマモード",
   "themeLight": "ライト",

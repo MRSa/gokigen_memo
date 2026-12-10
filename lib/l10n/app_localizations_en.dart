@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'gokigen_memo';
+  String get appTitle => 'Gokigen Memo';
 
   @override
   String get memoList => 'Memo List';
@@ -145,6 +145,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectColor => 'Select Line Color';
+
+  @override
+  String get resetRuledLineColor => 'Reset to Default Color';
+
+  @override
+  String get resetSettings => 'Reset All Settings';
+
+  @override
+  String get resetSettingsConfirmTitle => 'Reset All Settings?';
+
+  @override
+  String get resetSettingsConfirmMessage =>
+      'All settings will be restored to their defaults.';
 
   @override
   String get theme => 'Theme';
