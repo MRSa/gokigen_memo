@@ -106,11 +106,6 @@ class _RuledTextFieldState extends State<RuledTextField> {
               onChanged: widget.onChanged,
               scrollController: _scrollController,
               style: textStyle,
-              strutStyle: StrutStyle(
-                fontSize: _metrics.fontSize,
-                height: _metrics.textHeightMultiplier,
-                forceStrutHeight: true,
-              ),
               decoration: InputDecoration(
                 border: InputBorder.none,
                 filled: false,
