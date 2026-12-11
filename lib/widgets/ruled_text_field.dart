@@ -34,34 +34,18 @@ class _RuledTextFieldState extends State<RuledTextField> {
     super.initState();
     _metrics = RuledLineMetrics(fontSize: widget.fontSize);
     _scrollController.addListener(_onScroll);
-    _focusNode.addListener(_onFocusChange);
   }
 
   @override
   void didUpdateWidget(RuledTextField old) {
     super.didUpdateWidget(old);
     if (old.fontSize != widget.fontSize) {
-      _metrics.setFontSize(widget.fontSize);
+      _metrics.updateConfig(fontSize: widget.fontSize);
     }
   }
 
   void _onScroll() {
     _metrics.setScrollOffset(_scrollController.offset);
-  }
-
-  /// フォーカス獲得時に、空欄の初期カーソル位置を最初の罫線に合わせる。
-  /// 空欄でも 1 行以上入力済みでも、カーソルが 1 行目先頭に来る
-  void _onFocusChange() {
-    if (!_focusNode.hasFocus) return;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final text = widget.controller.text;
-      widget.controller.value = widget.controller.value.copyWith(
-        text: text,
-        selection: TextSelection.collapsed(offset: text.length),
-        composing: TextRange.empty,
-      );
-    });
   }
 
   @override
@@ -84,11 +68,6 @@ class _RuledTextFieldState extends State<RuledTextField> {
     return AnimatedBuilder(
       animation: _metrics,
       builder: (context, _) {
-        final textStyle = TextStyle(
-          fontSize: _metrics.fontSize,
-          height: _metrics.textHeightMultiplier,
-        );
-
         return CustomPaint(
           painter: RuledLinePainter(
             metrics: _metrics,
@@ -105,7 +84,8 @@ class _RuledTextFieldState extends State<RuledTextField> {
               minLines: 1,
               onChanged: widget.onChanged,
               scrollController: _scrollController,
-              style: textStyle,
+              style: _metrics.textStyle,
+              strutStyle: _metrics.strutStyle,
               decoration: InputDecoration(
                 border: InputBorder.none,
                 filled: false,
