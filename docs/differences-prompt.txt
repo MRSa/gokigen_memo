@@ -28,6 +28,21 @@ docs/prompt 以下の文書は初期状態の情報のため更新していま�
 
 == メタデータ編集ダイアログ ==
 - ダイアログタイトルを「題名編集」（l10n: editTitle、日英）に変更。
+- 題名・サブタイトル編集中の Enter で更新してダイアログを閉じる
+  （onSubmitted で Navigator.pop(true)）。説明は maxLines: 3 のため
+  Enter が改行として受け付けられ、更新は実行されない。
+
+== 新規メモの既定題名 ==
+- 新規作成時の既定題名を言語依存化（l10n: untitled、ja「無題」/ en "no title"）。
+  - MemoRepository/MemoService/MemoProvider の createMemo に title 引数追加
+    （空文字のときは AppConstants.kDefaultTitle を使用）
+  - UI 側（home_screen の起動時作成、home_app_bar_actions の新規メモ）は
+    l10n.untitled を渡す。プロバイダ内部の自動補完作成は kDefaultTitle のまま。
+
+== 確認ダイアログのキャンセルラベル ==
+- showConfirmDialog の cancelLabel 既定値をハードコード「キャンセル」から
+  l10n.cancel（ja「キャンセル」/ en "Cancel"）に変更。
+  confirmLabel は全呼び出し側で l10n 経由のため必須引数に変更した。
 
 == 並び順の永続化 ==
 - メモ一覧の並び順（SortOrder）を shared_preferences に保存し、再起動後も保持。

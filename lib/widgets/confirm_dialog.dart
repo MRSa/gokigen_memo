@@ -1,12 +1,13 @@
 import 'package:material_ui/material_ui.dart';
+import '../l10n/app_localizations.dart';
 
 /// 確認ダイアログを表示し、true（OK）/ false（キャンセル）を返す
 Future<bool> showConfirmDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'OK',
-  String cancelLabel = 'キャンセル',
+  required String confirmLabel,
+  String? cancelLabel,
 }) async {
   final result = await showDialog<bool>(
     context: context,
@@ -16,7 +17,7 @@ Future<bool> showConfirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: Text(cancelLabel),
+          child: Text(cancelLabel ?? AppLocalizations.of(ctx).cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, true),

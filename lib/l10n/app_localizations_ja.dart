@@ -71,6 +71,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cancel => 'キャンセル';
 
   @override
+  String get untitled => '無題';
+
+  @override
   String get understand => '了解';
 
   @override

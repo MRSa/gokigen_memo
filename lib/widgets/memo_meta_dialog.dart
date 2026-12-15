@@ -28,11 +28,15 @@ Future<void> showMemoMetaDialog(
               controller: titleCtrl,
               decoration: InputDecoration(labelText: l10n.title),
               autofocus: true,
+              // 題名・サブタイトル編集中の Enter は更新確定として扱う
+              // （説明は maxLines: 3 のため Enter を改行として受け付ける）
+              onSubmitted: (_) => Navigator.pop(ctx, true),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: subtitleCtrl,
               decoration: InputDecoration(labelText: l10n.subtitle),
+              onSubmitted: (_) => Navigator.pop(ctx, true),
             ),
             const SizedBox(height: 12),
             TextField(

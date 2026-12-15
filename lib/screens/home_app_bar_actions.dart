@@ -22,7 +22,9 @@ class HomeAppBarActions extends StatelessWidget {
         IconButton(
           icon: const Icon(Icons.add),
           tooltip: l10n.newMemo,
-          onPressed: () => context.read<MemoProvider>().createMemo(),
+          onPressed: () => context
+              .read<MemoProvider>()
+              .createMemo(title: l10n.untitled),
         ),
         // 検索機能は現在無効化（ロジックは残してある）
         // IconButton(

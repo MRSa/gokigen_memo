@@ -7,7 +7,7 @@ class MemoService {
 
   MemoService(this._repo);
 
-  Future<Memo> createMemo() => _repo.createMemo();
+  Future<Memo> createMemo({String title = ''}) => _repo.createMemo(title: title);
 
   Future<void> updateContent(String id, String content) async {
     if (content.length > AppConstants.kMaxContentLength) {
