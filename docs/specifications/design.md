@@ -303,8 +303,8 @@ class EditorSearch {
 ```dart
 // providers/memo_provider.dart
 class MemoProvider extends ChangeNotifier {
-  // コンストラクタ: MemoProvider(service, {initialSortOrder})
-  // initialSortOrder は起動時に復元する並び順（shared_preferences 保存値）
+  // コンストラクタ: MemoProvider(service)
+  // 起動時に loadMemoList() が shared_preferences から並び順を復元する
   List<Memo> memoList;
   List<Memo> trashList;
   Memo? currentMemo;

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../data/memo_repository.dart';
 import '../models/memo.dart';
 import '../services/memo_service.dart';
@@ -8,13 +9,10 @@ class MemoProvider extends ChangeNotifier {
   List<Memo> _memoList = [];
   List<Memo> _trashList = [];
   Memo? _currentMemo;
-  SortOrder _sortOrder;
+  SortOrder _sortOrder = SortOrder.updatedAtDesc;
   bool _showTrash = false;
 
-  /// initialSortOrder: 起動時に復元する並び順（shared_preferences に保存済みの値）
-  MemoProvider(this._service,
-      {SortOrder initialSortOrder = SortOrder.updatedAtDesc})
-      : _sortOrder = initialSortOrder;
+  MemoProvider(this._service);
 
   List<Memo> get memoList => _memoList;
   List<Memo> get trashList => _trashList;
@@ -22,10 +20,17 @@ class MemoProvider extends ChangeNotifier {
   SortOrder get sortOrder => _sortOrder;
   bool get showTrash => _showTrash;
 
+  /// 起動時に保存済みの並び順を復元し、メモ一覧を読み込む
   Future<void> loadMemoList() async {
+    await _restoreSortOrder();
     _memoList = await _service.getMemoList(order: _sortOrder);
     _trashList = await _service.getTrashList(order: _sortOrder);
     notifyListeners();
+  }
+
+  Future<void> _restoreSortOrder() async {
+    final prefs = await SharedPreferences.getInstance();
+    _sortOrder = SortOrderCodec.fromName(prefs.getString('memo_sort_order'));
   }
 
   void setShowTrash(bool show) {

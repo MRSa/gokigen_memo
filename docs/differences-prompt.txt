@@ -34,8 +34,11 @@ docs/prompt 以下の文書は初期状態の情報のため更新していま�
   - AppSettings.sortOrder フィールド追加（デフォルト "updatedAtDesc"）
   - SortOrderCodec extension（名前文字列 ⇔ enum）を memo_repository.dart に追加
   - MemoRepository.saveSortOrder / MemoService.saveSortOrder 追加
-  - MemoProvider のコンストラクタに initialSortOrder 追加、setSortOrder で保存
-  - app.dart に ChangeNotifierProxyProvider を追加し、設定読込後に並び順を反映
+  - MemoProvider.loadMemoList() が起動時に shared_preferences から並び順を復元
+  - MemoProvider.setSortOrder で保存
+  - app.dart の ChangeNotifierProxyProvider は初回ビルドで create が呼ばれ
+    UnimplementedError を送出し画面が空になるため削除した
+    （provider パッケージの ProxyProvider は create を遅延実行しない）
 
 == ファイルサイズ ==
 - 「1 ファイル 100 行以内」の指針は一部ファイルで超過
