@@ -86,11 +86,12 @@ lib/
 │   └── editor_provider.dart           # エディタ状態管理 (~86行)
 │
 ├── screens/
-│   ├── home_screen.dart               # メイン画面 (~134行)
+│   ├── home_screen.dart               # メイン画面 (~64行)
+│   ├── home_title_bar.dart            # AppBar タイトル（ゴミ箱内メモ対応） (~77行)
 │   ├── home_app_bar_actions.dart      # AppBar アクション群 (~67行)
 │   ├── home_body.dart                 # 本文レイアウト (~28行)
 │   ├── editor_screen.dart             # エディタ画面 (~114行)
-│   ├── memo_list_screen.dart          # メモ一覧画面 (~140行)
+│   ├── memo_list_screen.dart          # メモ一覧画面 (~121行)
 │   └── settings_screen.dart           # 設定画面 (~84行)
 │
 ├── widgets/
@@ -342,8 +343,15 @@ class EditorProvider extends ChangeNotifier {
 ```dart
 // screens/home_screen.dart
 class HomeScreen extends StatefulWidget {
-  // Scaffold: AppBar (InkWell title + 編集/ゴミ箱へ移動 or 復元/完全に削除アイコン)
-  //          + Shortcuts/Actions + HomeBody
+  // Scaffold: AppBar (HomeTitleBar + HomeAppBarActions) + Shortcuts/Actions + HomeBody
+}
+```
+
+```dart
+// screens/home_title_bar.dart
+class HomeTitleBar extends StatelessWidget {
+  // タイトル（タップでメタデータ編集）+ ごみ箱内メモでは「完全に削除」「復元」、
+  // 通常メモでは「題名編集」「ゴミ箱へ移動」アイコン
 }
 ```
 
@@ -542,6 +550,8 @@ MemoProvider.importMemo() → MemoService → MemoRepository → MemoDao
 main.dart
   └── app.dart
         ├── screens/home_screen.dart
+        │     ├── screens/home_title_bar.dart
+        │     │     └── widgets/memo_list_actions.dart
         │     ├── screens/home_app_bar_actions.dart
         │     │     ├── widgets/import_export_dialog.dart
         │     │     │     └── services/memo_exporter.dart

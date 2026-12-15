@@ -42,7 +42,11 @@ docs/prompt 以下の文書は初期状態の情報のため更新していま�
 
 == ファイルサイズ ==
 - 「1 ファイル 100 行以内」の指針は一部ファイルで超過
-  （home_screen 134 / memo_list_screen 140 / memo_provider 124 /
-   ruled_line_metrics 115 / editor_screen 114 / import_export_dialog 110 /
-   settings_ruled_section 111 / memo_list_panel 106 / memo_dao 108 /
-   shortcuts 108）。design.md のファイル構造表は実測値に更新済み。
+  （memo_provider 129 / memo_list_screen 121 / ruled_line_metrics 115 /
+   editor_screen 114 / settings_ruled_section 111 / import_export_dialog 110 /
+   memo_dao 108 / shortcuts 108）。design.md のファイル構造表は実測値に更新済み。
+- 100 行以内を厳守するため、home_screen.dart の AppBar タイトル部分を
+  新ファイル screens/home_title_bar.dart (~77行) に切り出し、
+  home_screen.dart は ~64 行に短縮した。
+  memo_list_screen.dart はリスト行の圧縮で ~121 行まで短縮
+  （100 行以内には未達。機能ごとの責務分割を優先し圧縮を打ち切った）。
