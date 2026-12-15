@@ -53,80 +53,82 @@
 
 ```
 lib/
-├── main.dart                          # エントリポイント (~8行)
-├── app.dart                           # MaterialApp 設定 (~78行)
+├── main.dart                          # エントリポイント (~9行)
+├── app.dart                           # MaterialApp 設定・Provider 構成 (~100行)
 │
 ├── models/
-│   ├── memo.dart                      # Memo エンティティ (~69行)
-│   └── app_settings.dart              # AppSettings エンティティ (~50行)
+│   ├── memo.dart                      # Memo エンティティ (~73行)
+│   └── app_settings.dart              # AppSettings エンティティ (~64行)
 │
 ├── data/
-│   ├── app_database.dart              # Drift DB 定義 (~27行)
-│   ├── memo_dao.dart                  # Memo DAO (~96行)
-│   ├── memo_repository.dart           # Memo Repository (~58行)
-│   ├── settings_repository.dart       # Settings Repository (~23行)
+│   ├── app_database.dart              # Drift DB 定義 (~33行)
+│   ├── memo_dao.dart                  # Memo DAO (~108行)
+│   ├── memo_repository.dart           # Memo Repository・SortOrder 定義 (~90行)
+│   ├── settings_repository.dart       # Settings Repository (~26行)
 │   └── connection/
-│       ├── connection.dart            # 条件付きインポート (~9行)
-│       ├── native.dart                # ネイティブ DB (~15行)
-│       ├── web.dart                   # Web DB (~22行)
-│       └── unsupported.dart           # 未対応プラットフォーム (~3行)
+│       ├── connection.dart            # 条件付きインポート (~10行)
+│       ├── native.dart                # ネイティブ DB (~16行)
+│       ├── web.dart                   # Web DB (~24行)
+│       └── unsupported.dart           # 未対応プラットフォーム (~4行)
 │
 ├── services/
-│   ├── memo_service.dart              # メモ CRUD ビジネスロジック (~68行)
-│   ├── search_service.dart            # 検索/置換ロジック (~60行)
-│   ├── import_export_service.dart     # インポート/エクスポート (~55行)
-│   ├── memo_exporter.dart             # メモエクスポート (~23行)
-│   ├── auto_save_service.dart         # 自動保存 (debounce) (~37行)
-│   ├── undo_redo_service.dart         # Undo/Redo 履歴管理 (~60行)
-│   └── editor_search.dart            # TextEditingController ブリッジ (~78行)
+│   ├── memo_service.dart              # メモ CRUD ビジネスロジック (~89行)
+│   ├── search_service.dart            # 検索/置換ロジック (~65行)
+│   ├── import_export_service.dart     # インポート/エクスポート (~61行)
+│   ├── memo_exporter.dart             # メモエクスポート (~25行)
+│   ├── auto_save_service.dart         # 自動保存 (debounce) (~44行)
+│   ├── undo_redo_service.dart         # Undo/Redo 履歴管理 (~68行)
+│   └── editor_search.dart            # TextEditingController ブリッジ (~88行)
 │
 ├── providers/
-│   ├── memo_provider.dart             # メモ状態管理 (~92行)
-│   ├── settings_provider.dart         # 設定状態管理 (~18行)
-│   └── editor_provider.dart           # エディタ状態管理 (~65行)
+│   ├── memo_provider.dart             # メモ状態管理・並び順永続化 (~124行)
+│   ├── settings_provider.dart         # 設定状態管理 (~23行)
+│   └── editor_provider.dart           # エディタ状態管理 (~86行)
 │
 ├── screens/
-│   ├── home_screen.dart               # メイン画面 (~94行)
-│   ├── home_app_bar_actions.dart      # AppBar アクション群 (~63行)
-│   ├── home_body.dart                 # 本文レイアウト (~25行)
-│   ├── editor_screen.dart             # エディタ画面 (~93行)
-│   ├── memo_list_screen.dart          # メモ一覧画面 (~92行)
-│   └── settings_screen.dart           # 設定画面 (~26行)
+│   ├── home_screen.dart               # メイン画面 (~64行)
+│   ├── home_title_bar.dart            # AppBar タイトル（ゴミ箱内メモ対応） (~77行)
+│   ├── home_app_bar_actions.dart      # AppBar アクション群 (~67行)
+│   ├── home_body.dart                 # 本文レイアウト (~28行)
+│   ├── editor_screen.dart             # エディタ画面 (~114行)
+│   ├── memo_list_screen.dart          # メモ一覧画面 (~121行)
+│   └── settings_screen.dart           # 設定画面 (~84行)
 │
 ├── widgets/
-│   ├── ruled_text_field.dart          # 罫線付きテキストフィールド (~49行)
-│   ├── ruled_line_painter.dart        # 罫線 CustomPainter (~30行)
-│   ├── memo_card.dart                 # メモ一覧カード (~74行)
-│   ├── memo_list_panel.dart           # メモ一覧パネル（横折り畳み） (~98行)
-│   ├── memo_list_actions.dart         # メモ一覧アクション (~70行)
-│   ├── memo_meta_dialog.dart          # メタデータ編集ダイアログ (~66行)
-│   ├── import_export_dialog.dart      # インポート/エクスポートダイアログ (~81行)
-│   ├── search_bar.dart                # 検索/置換バー (~90行)
-│   ├── replace_row.dart              # 置換行 (~61行)
-│   ├── font_size_control.dart         # フォントサイズ操作 (~40行)
-│   ├── char_count_indicator.dart      # 文字数表示 (~34行)
-│   ├── confirm_dialog.dart            # 確認ダイアログ (~28行)
-│   ├── limit_warning.dart             # 文字数上限警告 (~15行)
-│   ├── settings_ruled_section.dart    # 罫線設定セクション (~95行)
-│   ├── settings_theme_section.dart    # テーマ/言語設定セクション (~46行)
-│   └── settings_font_theme_section.dart # フォントサイズ設定セクション (~44行)
+│   ├── ruled_text_field.dart          # 罫線付きテキストフィールド (~99行)
+│   ├── ruled_line_painter.dart        # 罫線 CustomPainter (~36行)
+│   ├── ruled_line_metrics.dart        # 罫線と文字のレイアウト共通値管理 (~115行)
+│   ├── memo_card.dart                 # メモ一覧カード (~87行)
+│   ├── memo_list_panel.dart           # メモ一覧パネル（横折り畳み） (~106行)
+│   ├── memo_list_actions.dart         # メモ一覧アクション（長押しメニュー・確認ダイアログ） (~90行)
+│   ├── memo_meta_dialog.dart          # メタデータ編集ダイアログ (~69行)
+│   ├── import_export_dialog.dart      # インポート/エクスポートダイアログ (~110行)
+│   ├── search_bar.dart                # 検索/置換バー (~97行)
+│   ├── replace_row.dart              # 置換行 (~68行)
+│   ├── font_size_control.dart         # フォントサイズ操作 (~42行)
+│   ├── char_count_indicator.dart      # 文字数表示 (~37行)
+│   ├── confirm_dialog.dart            # 確認ダイアログ (~29行)
+│   ├── limit_warning.dart             # 文字数上限警告 (~16行)
+│   ├── settings_ruled_section.dart    # 罫線設定セクション (~111行)
+│   ├── settings_theme_section.dart    # テーマ/言語設定セクション (~52行)
+│   └── settings_font_theme_section.dart # フォントサイズ設定セクション (~46行)
 │
 ├── utils/
-│   ├── constants.dart                 # 定数定義 (~13行)
-│   ├── date_formatter.dart            # 日付フォーマット (~13行)
-│   ├── text_utils.dart                # テキストユーティリティ (~31行)
-│   ├── highlight_utils.dart            # 検索ハイライト spans 構築 (~27行)
-│   └── shortcuts.dart                 # キーボードショートカット定義 (~99行)
+│   ├── constants.dart                 # 定数定義 (~14行)
+│   ├── date_formatter.dart            # 日付フォーマット (~17行)
+│   ├── text_utils.dart                # テキストユーティリティ (~32行)
+│   ├── highlight_utils.dart            # 検索ハイライト spans 構築 (~28行)
+│   └── shortcuts.dart                 # キーボードショートカット定義 (~108行)
 │
 └── l10n/
-    ├── app_en.arb                     # 英語リソース
-    ├── app_ja.arb                     # 日本語リソース
+    ├── app_en.arb                     # 英語リソース (~96行)
+    ├── app_ja.arb                     # 日本語リソース (~96行)
     ├── app_localizations.dart          # 自動生成
     ├── app_localizations_en.dart       # 自動生成
     └── app_localizations_ja.dart       # 自動生成
 ```
 
-**合計: 約 48 ファイル、各ファイル 100 行以内**
+**合計: 約 48 ファイル**（自動生成の app_database.g.dart を除く。一部ファイルは機能追加により 100 行を超えている）
 
 ## 3. クラス設計
 
@@ -155,7 +157,8 @@ class AppSettings {
   final int ruledLineThickness;  // px
   final double defaultFontSize;  // pt
   final String themeMode;        // light/dark/system
-  final String? locale;          // null = system
+  final String? locale;          // null = system（copyWith(clearLocale: true) でリセット）
+  final String sortOrder;        // SortOrder の名前文字列（shared_preferences に保存）
 }
 ```
 
@@ -186,6 +189,14 @@ class MemoDao {
 
 ```dart
 // data/memo_repository.dart
+enum SortOrder { updatedAtDesc, createdAtDesc, titleAsc }
+
+// SortOrder の名前文字列 ⇔ enum 変換（永続化用）
+extension SortOrderCodec on SortOrder {
+  String get codecName;
+  static SortOrder fromName(String? name);
+}
+
 class MemoRepository {
   Future<Memo> createMemo();
   Future<void> updateMemo(Memo memo);
@@ -193,6 +204,7 @@ class MemoRepository {
   Future<void> restoreMemo(String id);
   Future<void> hardDeleteMemo(String id);
   Future<void> emptyTrash();
+  Future<void> saveSortOrder(String name); // shared_preferences に保存
   Future<Memo?> getLastEditedMemo();
   Future<List<Memo>> getMemoList({SortOrder order});
   Future<List<Memo>> getTrashList();
@@ -213,6 +225,7 @@ class MemoService {
   Future<void> restoreMemo(String id);
   Future<void> hardDeleteMemo(String id);
   Future<void> emptyTrash();
+  Future<void> saveSortOrder(String name); // 並び順の永続化（shared_preferences）
   Future<Memo?> getLastEditedMemo();
   Future<List<Memo>> getMemoList({SortOrder order});
   Future<List<Memo>> getTrashList({SortOrder order});
@@ -291,6 +304,8 @@ class EditorSearch {
 ```dart
 // providers/memo_provider.dart
 class MemoProvider extends ChangeNotifier {
+  // コンストラクタ: MemoProvider(service)
+  // 起動時に loadMemoList() が shared_preferences から並び順を復元する
   List<Memo> memoList;
   List<Memo> trashList;
   Memo? currentMemo;
@@ -328,7 +343,15 @@ class EditorProvider extends ChangeNotifier {
 ```dart
 // screens/home_screen.dart
 class HomeScreen extends StatefulWidget {
-  // Scaffold: AppBar (InkWell title + edit icon) + Shortcuts/Actions + HomeBody
+  // Scaffold: AppBar (HomeTitleBar + HomeAppBarActions) + Shortcuts/Actions + HomeBody
+}
+```
+
+```dart
+// screens/home_title_bar.dart
+class HomeTitleBar extends StatelessWidget {
+  // タイトル（タップでメタデータ編集）+ ごみ箱内メモでは「完全に削除」「復元」、
+  // 通常メモでは「題名編集」「ゴミ箱へ移動」アイコン
 }
 ```
 
@@ -356,10 +379,19 @@ class EditorScreen extends StatefulWidget {
 
 ```dart
 // widgets/ruled_text_field.dart
-class RuledTextField extends StatelessWidget {
+class RuledTextField extends StatefulWidget {
   // 罫線付きテキストエディタ
+  // RuledLineMetrics でフォントサイズ・行間・上端・スクロール量を共通管理
   // CustomPaint (RuledLinePainter) で罫線を描画
   // highlightRanges で検索ハイライト
+}
+```
+
+```dart
+// widgets/ruled_line_metrics.dart
+class RuledLineMetrics extends ChangeNotifier {
+  // 罫線と文字のレイアウト共通値（fontSize, lineHeight, topPadding, scrollOffset）
+  // を単一の情報源として管理する
 }
 ```
 
@@ -374,7 +406,14 @@ class MemoListPanel extends StatefulWidget {
 ```dart
 // widgets/memo_meta_dialog.dart
 Future<void> showMemoMetaDialog(...)
-// 題名・サブタイトル・説明をダイアログで編集
+// 題名・サブタイトル・説明をダイアログで編集（ダイアログタイトル: 「題名編集」）
+```
+
+```dart
+// widgets/memo_list_actions.dart
+Future<void> showMemoMenu(...)      // メモカード長押しメニュー（題名を変更/ゴミ箱に移動、復元/完全に削除）
+Future<void> restoreMemoConfirm(...) // 復元確認ダイアログ（ゴミ箱から復元）
+Future<void> deleteMemoConfirm(...)  // 削除確認ダイアログ（ゴミ箱移動 / 完全削除）
 ```
 
 ```dart
@@ -511,6 +550,8 @@ MemoProvider.importMemo() → MemoService → MemoRepository → MemoDao
 main.dart
   └── app.dart
         ├── screens/home_screen.dart
+        │     ├── screens/home_title_bar.dart
+        │     │     └── widgets/memo_list_actions.dart
         │     ├── screens/home_app_bar_actions.dart
         │     │     ├── widgets/import_export_dialog.dart
         │     │     │     └── services/memo_exporter.dart
@@ -526,6 +567,7 @@ main.dart
         │     │     ├── widgets/memo_list_panel.dart
         │     │     └── screens/editor_screen.dart
         │     │           ├── widgets/ruled_text_field.dart
+        │     │           │     ├── widgets/ruled_line_metrics.dart
         │     │           │     └── widgets/ruled_line_painter.dart
         │     │           ├── widgets/search_bar.dart
         │     │           │     └── widgets/replace_row.dart
@@ -535,13 +577,15 @@ main.dart
         │     │           ├── services/undo_redo_service.dart
         │     │           └── services/auto_save_service.dart
         │     ├── widgets/memo_meta_dialog.dart
+        │     ├── widgets/memo_list_actions.dart
         │     └── utils/shortcuts.dart
         ├── providers/memo_provider.dart
-        │     └── services/memo_service.dart
-        │           └── data/memo_repository.dart
-        │                 └── data/memo_dao.dart
-        │                       └── data/app_database.dart
-        │                             └── models/memo.dart
+        │     ├── services/memo_service.dart
+        │     │     └── data/memo_repository.dart
+        │     │           ├── data/memo_dao.dart
+        │     │           │     └── data/app_database.dart
+        │     │           │           └── models/memo.dart
+        │     │           └── models/app_settings.dart (sortOrder 永続化)
         ├── providers/settings_provider.dart
         │     └── data/settings_repository.dart
         │           └── models/app_settings.dart
@@ -586,3 +630,22 @@ export 'native.dart' if (dart.library.js_interop) 'web.dart'
 |-----------------|-----|---------|
 | Android | `jp.osdn.gokigen.memo.simple` | `android/app/build.gradle.kts`（namespace, applicationId）、`MainActivity.kt`（package） |
 | Linux | `jp.osdn.gokigen.memo.simple` | `linux/CMakeLists.txt`（APPLICATION_ID） |
+
+### 7.5 データの格納場所
+
+`getApplicationDocumentsDirectory()`（path_provider パッケージ）の仕様に基づく格納場所:
+
+| プラットフォーム | メモ DB（drift/SQLite） | 設定・並び順（shared_preferences） |
+|-----------------|------------------------|-----------------------------------|
+| Windows | `C:\Users\[user_name]\Documents\gokigen_memo.sqlite`（OneDrive 等のドキュメントフォルダ移動設定に従う） | `%APPDATA%\com.gokigen\gokigen_memo\shared_preferences.json` |
+| Android | `/data/user/0/[package_name]/app_flutter/gokigen_memo.sqlite` | 同上のディレクトリ内（`SharedPreferences` 形式） |
+| Web | ブラウザの IndexedDB（DB 名: `gokigen_memo`、`WasmDatabase.open`） | ブラウザの localStorage |
+
+ネイティブ（Windows / Linux / Android）は `data/connection/native.dart` の
+`getApplicationDocumentsDirectory()` + `gokigen_memo.sqlite`、
+Web は `data/connection/web.dart` の `WasmDatabase.open(databaseName: 'gokigen_memo')`
+で決定される。shared_preferences の保存先はプラットフォーム標準のストア
+（Windows: `%APPDATA%\<AppUserModelID>\shared_preferences.json`、
+Android: アプリ内部の SharedPreferences ファイル）。
+Windows の AppUserModelID `com.gokigen` は exe のバージョン情報
+（`windows/runner/Runner.rc` の `CompanyName`）に由来する。

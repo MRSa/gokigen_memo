@@ -1,4 +1,4 @@
-import 'dart:typed_data';
+import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import '../models/memo.dart';
 import '../services/import_export_service.dart';
@@ -10,7 +10,7 @@ class MemoExporter {
     await FilePicker.saveFile(
       dialogTitle: 'JSONとして保存',
       fileName: '${memo.title}.json',
-      bytes: Uint8List.fromList(json.codeUnits),
+      bytes: utf8.encode(json),
     );
   }
 
@@ -19,7 +19,7 @@ class MemoExporter {
     await FilePicker.saveFile(
       dialogTitle: 'テキストとして保存',
       fileName: '${memo.title}.txt',
-      bytes: Uint8List.fromList(text.codeUnits),
+      bytes: utf8.encode(text),
     );
   }
 }

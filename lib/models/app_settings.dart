@@ -6,6 +6,8 @@ class AppSettings {
   final double defaultFontSize;
   final String themeMode;
   final String? locale;
+  /// メモ一覧の並び順（SortOrder の名前文字列。再起動後も保持する）
+  final String sortOrder;
 
   const AppSettings({
     this.showRuledLines = true,
@@ -14,6 +16,7 @@ class AppSettings {
     this.defaultFontSize = 16.0,
     this.themeMode = 'system',
     this.locale,
+    this.sortOrder = 'updatedAtDesc',
   });
 
   AppSettings copyWith({
@@ -23,6 +26,8 @@ class AppSettings {
     double? defaultFontSize,
     String? themeMode,
     String? locale,
+    bool clearLocale = false,
+    String? sortOrder,
   }) {
     return AppSettings(
       showRuledLines: showRuledLines ?? this.showRuledLines,
@@ -30,7 +35,10 @@ class AppSettings {
       ruledLineThickness: ruledLineThickness ?? this.ruledLineThickness,
       defaultFontSize: defaultFontSize ?? this.defaultFontSize,
       themeMode: themeMode ?? this.themeMode,
-      locale: locale ?? this.locale,
+      // copyWith の null 引数は「変更なし」を意味するため、
+      // locale を null（システムに従う）に戻す場合は clearLocale を使う
+      locale: clearLocale ? null : (locale ?? this.locale),
+      sortOrder: sortOrder ?? this.sortOrder,
     );
   }
 
@@ -41,6 +49,7 @@ class AppSettings {
         'defaultFontSize': defaultFontSize,
         'themeMode': themeMode,
         'locale': locale,
+        'sortOrder': sortOrder,
       };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
@@ -50,5 +59,6 @@ class AppSettings {
         defaultFontSize: (json['defaultFontSize'] as num? ?? 16.0).toDouble(),
         themeMode: json['themeMode'] as String? ?? 'system',
         locale: json['locale'] as String?,
+        sortOrder: json['sortOrder'] as String? ?? 'updatedAtDesc',
       );
 }

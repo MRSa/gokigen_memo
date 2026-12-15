@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'gokigen_memo'**
+  /// **'Gokigen Memo'**
   String get appTitle;
 
   /// No description provided for @memoList.
@@ -257,11 +257,29 @@ abstract class AppLocalizations {
   /// **'Rename'**
   String get renameTitle;
 
+  /// No description provided for @editTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Title'**
+  String get editTitle;
+
   /// No description provided for @restore.
   ///
   /// In en, this message translates to:
   /// **'Restore'**
   String get restore;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this memo?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore \"{title}\" from the trash.'**
+  String restoreConfirmMessage(Object title);
 
   /// No description provided for @deleteToTrash.
   ///
@@ -352,6 +370,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Line Color'**
   String get selectColor;
+
+  /// No description provided for @resetRuledLineColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to Default Color'**
+  String get resetRuledLineColor;
+
+  /// No description provided for @resetSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset All Settings'**
+  String get resetSettings;
+
+  /// No description provided for @resetSettingsConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset All Settings?'**
+  String get resetSettingsConfirmTitle;
+
+  /// No description provided for @resetSettingsConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'All settings will be restored to their defaults.'**
+  String get resetSettingsConfirmMessage;
 
   /// No description provided for @theme.
   ///
@@ -454,6 +496,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Memo File'**
   String get selectFile;
+
+  /// No description provided for @exportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported successfully'**
+  String get exportSuccess;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed'**
+  String get exportFailed;
+
+  /// No description provided for @importSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {count} memo(s) successfully'**
+  String importSuccess(int count);
+
+  /// No description provided for @importFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed'**
+  String get importFailed;
 
   /// No description provided for @emptyTrash.
   ///

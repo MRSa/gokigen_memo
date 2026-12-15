@@ -1,0 +1,64 @@
+docs/prompt 以下（初期状態の記録）と現在の実装との差異一覧
+作成日: 2026-12-15
+
+docs/prompt 以下の文書は初期状態の情報のため更新していません。
+以下は、その後の機能追加・仕様変更で実装が初期状態から変化している項目です。
+現在の正仕様は docs/specifications/specification.md / design.md を参照してください。
+
+== 言語設定 ==
+- 「システムに従う」選択時に AppSettings.copyWith(clearLocale: true) で locale を
+  null にリセットする仕組みを追加（初期は null に戻せず動作していなかった）。
+
+== メモ一覧（ダイアログ） ==
+- ヘッダーのタイトルに件数「メモ一覧 (n)」/「ゴミ箱 (n)」を表示。
+- タイトル部分のタップでメモ一覧 ⇄ ゴミ箱を切り替え可能（点線下線付き）。
+- ごみ箱表示時のツールバー: 「ゴミ箱を空にする」を左、「メモ一覧に切り替え」を
+  一番右に配置（初期は逆の並び）。
+- メモ一覧表示時のカードに「ゴミ箱に移動」アイコン（Icons.delete_outline、
+  確認ダイアログ付き）を追加。ゴミ箱表示中は非表示。
+- ごみ箱内メモの長押し「復元」に確認ダイアログを追加
+  （l10n: restoreConfirmTitle / restoreConfirmMessage、日英）。
+
+== メモ編集画面（AppBar タイトル） ==
+- ごみ箱内メモ表示時: 題名より前に「完全に削除」アイコン（Icons.delete_forever）、
+  題名より後に「復元」アイコン（Icons.restore）を配置し、「題名編集」アイコンは
+  非表示。いずれも一覧の長押しメニューと同じ確認ダイアログ付き処理。
+- 通常メモ表示時: 「題名編集」アイコンの右に「ゴミ箱に移動」アイコン
+  （Icons.delete_outline、確認ダイアログ付き）を追加。
+
+== メタデータ編集ダイアログ ==
+- ダイアログタイトルを「題名編集」（l10n: editTitle、日英）に変更。
+
+== 並び順の永続化 ==
+- メモ一覧の並び順（SortOrder）を shared_preferences に保存し、再起動後も保持。
+  - AppSettings.sortOrder フィールド追加（デフォルト "updatedAtDesc"）
+  - SortOrderCodec extension（名前文字列 ⇔ enum）を memo_repository.dart に追加
+  - MemoRepository.saveSortOrder / MemoService.saveSortOrder 追加
+  - MemoProvider.loadMemoList() が起動時に shared_preferences から並び順を復元
+  - MemoProvider.setSortOrder で保存
+  - app.dart の ChangeNotifierProxyProvider は初回ビルドで create が呼ばれ
+    UnimplementedError を送出し画面が空になるため削除した
+    （provider パッケージの ProxyProvider は create を遅延実行しない）
+
+== データの格納場所 ==
+- 初期ドキュメントでは SQLite DB ファイルの格納場所が記載されていなかったため、
+  design.md 7.5 節・specification.md データモデル節に追記した。
+  getApplicationDocumentsDirectory()（path_provider）の仕様に基づく:
+  - Windows: C:\Users\[user_name]\Documents\gokigen_memo.sqlite
+    （OneDrive によるドキュメントフォルダ移動設定に従う）
+  - Android: /data/user/0/[package_name]/app_flutter/gokigen_memo.sqlite
+  - Web: ブラウザ IndexedDB（DB 名 gokigen_memo）
+  - 設定・並び順は shared_preferences（Windows では
+    %APPDATA%\com.gokigen\gokigen_memo\shared_preferences.json。
+    AppUserModelID com.gokigen は Runner.rc の CompanyName に由来）
+
+== ファイルサイズ ==
+- 「1 ファイル 100 行以内」の指針は一部ファイルで超過
+  （memo_provider 129 / memo_list_screen 121 / ruled_line_metrics 115 /
+   editor_screen 114 / settings_ruled_section 111 / import_export_dialog 110 /
+   memo_dao 108 / shortcuts 108）。design.md のファイル構造表は実測値に更新済み。
+- 100 行以内を厳守するため、home_screen.dart の AppBar タイトル部分を
+  新ファイル screens/home_title_bar.dart (~77行) に切り出し、
+  home_screen.dart は ~64 行に短縮した。
+  memo_list_screen.dart はリスト行の圧縮で ~121 行まで短縮
+  （100 行以内には未達。機能ごとの責務分割を優先し圧縮を打ち切った）。

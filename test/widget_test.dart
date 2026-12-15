@@ -52,6 +52,7 @@ void main() {
       expect(s.ruledLineThickness, 1);
       expect(s.defaultFontSize, 16.0);
       expect(s.themeMode, 'system');
+      expect(s.sortOrder, 'updatedAtDesc');
     });
 
     test('toJson/fromJson roundtrip', () {

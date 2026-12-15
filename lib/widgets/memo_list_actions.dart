@@ -42,10 +42,28 @@ Future<void> showMemoMenu(
           provider.updateCurrentMeta(title, subtitle, description),
     );
   }
-  if (action == 'restore') await provider.restoreMemo(memo.id);
+  if (action == 'restore' && context.mounted) {
+    await restoreMemoConfirm(context, provider, memo);
+  }
   if (action == 'delete' && context.mounted) {
     await deleteMemoConfirm(context, provider, memo);
   }
+}
+
+/// 復元確認（ゴミ箱からメモを復元する前に確認する）
+Future<void> restoreMemoConfirm(
+  BuildContext context,
+  MemoProvider provider,
+  Memo memo,
+) async {
+  final l10n = AppLocalizations.of(context);
+  final confirmed = await showConfirmDialog(
+    context,
+    title: l10n.restoreConfirmTitle,
+    message: l10n.restoreConfirmMessage(memo.title),
+    confirmLabel: l10n.restore,
+  );
+  if (confirmed) await provider.restoreMemo(memo.id);
 }
 
 /// 削除確認（ゴミ箱移動 / 完全削除）

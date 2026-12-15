@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'gokigen_memo';
+  String get appTitle => 'Gokigen Memo';
 
   @override
   String get memoList => 'Memo List';
@@ -95,7 +95,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get renameTitle => 'Rename';
 
   @override
+  String get editTitle => 'Edit Title';
+
+  @override
   String get restore => 'Restore';
+
+  @override
+  String get restoreConfirmTitle => 'Restore this memo?';
+
+  @override
+  String restoreConfirmMessage(Object title) {
+    return 'Restore \"$title\" from the trash.';
+  }
 
   @override
   String get deleteToTrash => 'Move to Trash';
@@ -147,6 +158,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectColor => 'Select Line Color';
 
   @override
+  String get resetRuledLineColor => 'Reset to Default Color';
+
+  @override
+  String get resetSettings => 'Reset All Settings';
+
+  @override
+  String get resetSettingsConfirmTitle => 'Reset All Settings?';
+
+  @override
+  String get resetSettingsConfirmMessage =>
+      'All settings will be restored to their defaults.';
+
+  @override
   String get theme => 'Theme';
 
   @override
@@ -196,6 +220,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectFile => 'Select Memo File';
+
+  @override
+  String get exportSuccess => 'Exported successfully';
+
+  @override
+  String get exportFailed => 'Export failed';
+
+  @override
+  String importSuccess(int count) {
+    return 'Imported $count memo(s) successfully';
+  }
+
+  @override
+  String get importFailed => 'Import failed';
 
   @override
   String get emptyTrash => 'Empty Trash';

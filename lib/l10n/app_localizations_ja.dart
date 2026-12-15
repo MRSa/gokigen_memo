@@ -10,7 +10,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'gokigen_memo';
+  String get appTitle => 'ごきげんメモ';
 
   @override
   String get memoList => 'メモ一覧';
@@ -95,7 +95,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get renameTitle => '題名を変更';
 
   @override
+  String get editTitle => '題名編集';
+
+  @override
   String get restore => '復元';
+
+  @override
+  String get restoreConfirmTitle => '復元しますか？';
+
+  @override
+  String restoreConfirmMessage(Object title) {
+    return '「$title」をゴミ箱から復元します。';
+  }
 
   @override
   String get deleteToTrash => 'ゴミ箱に移動';
@@ -147,6 +158,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get selectColor => '罫線色を選択';
 
   @override
+  String get resetRuledLineColor => '初期色に戻す';
+
+  @override
+  String get resetSettings => 'すべての設定を初期値に戻す';
+
+  @override
+  String get resetSettingsConfirmTitle => 'すべての設定を初期値に戻しますか？';
+
+  @override
+  String get resetSettingsConfirmMessage => 'すべての設定が初期値に戻されます。';
+
+  @override
   String get theme => 'テーマ';
 
   @override
@@ -196,6 +219,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get selectFile => 'メモファイルを選択';
+
+  @override
+  String get exportSuccess => 'エクスポートしました';
+
+  @override
+  String get exportFailed => 'エクスポートに失敗しました';
+
+  @override
+  String importSuccess(int count) {
+    return '$count 件のメモをインポートしました';
+  }
+
+  @override
+  String get importFailed => 'インポートに失敗しました';
 
   @override
   String get emptyTrash => 'ゴミ箱を空にする';

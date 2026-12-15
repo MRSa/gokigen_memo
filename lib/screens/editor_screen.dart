@@ -29,6 +29,7 @@ class _EditorScreenState extends State<EditorScreen> {
   late final EditorSearch _search;
   late final UndoRedoService _undoRedo;
   bool _limitExceeded = false;
+  double _appliedFontSize = 0;
 
   @override
   void initState() {
@@ -38,6 +39,17 @@ class _EditorScreenState extends State<EditorScreen> {
     _search = EditorSearch(_controller);
     _undoRedo = UndoRedoService()..attach(_controller);
     _controller.addListener(_onTextChanged);
+    _syncDefaultFontSize();
+  }
+
+  /// 設定の既定フォントサイズを編集プロバイダに反映する。
+  /// 設定画面での変更は再起動をまたいで保持されるが、編集画面の
+  /// 一時変更（A-/A+）は設定値が変わった時にリセットされる
+  void _syncDefaultFontSize() {
+    final size = context.read<SettingsProvider>().settings.defaultFontSize;
+    if (size == _appliedFontSize) return;
+    _appliedFontSize = size;
+    context.read<EditorProvider>().applyDefaultFontSize(size);
   }
 
   void _onTextChanged() {
@@ -73,6 +85,8 @@ class _EditorScreenState extends State<EditorScreen> {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsProvider>().settings;
     final editor = context.watch<EditorProvider>();
+    // 設定のフォントサイズが変更されていれば編集プロバイダに反映する
+    _syncDefaultFontSize();
     return Column(
       children: [
         if (editor.isSearching)

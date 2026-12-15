@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../models/app_settings.dart';
 import '../providers/settings_provider.dart';
+import '../utils/constants.dart';
 
 /// 罫線設定セクション
 class SettingsRuledSection extends StatelessWidget {
@@ -30,6 +31,14 @@ class SettingsRuledSection extends StatelessWidget {
             trailing: _ColorSwatch(color: settings.ruledLineColor),
             onTap: () => _showColorPicker(context, l10n, settings, provider),
           ),
+          if (settings.ruledLineColor.toUpperCase() !=
+              AppConstants.kDefaultRuledLineColor.toUpperCase())
+            ListTile(
+              leading: const Icon(Icons.undo),
+              title: Text(l10n.resetRuledLineColor),
+              onTap: () => provider.update(
+                  settings.copyWith(ruledLineColor: AppConstants.kDefaultRuledLineColor)),
+            ),
           ListTile(
             title: Text(l10n.ruledLineThickness),
             trailing: DropdownButton<int>(
