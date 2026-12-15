@@ -40,7 +40,11 @@ class SettingsThemeSection extends StatelessWidget {
             DropdownMenuItem(value: 'ja', child: Text(l10n.langJa)),
             DropdownMenuItem(value: 'en', child: Text(l10n.langEn)),
           ],
-          onChanged: (v) => provider.update(settings.copyWith(locale: v)),
+          onChanged: (v) => provider.update(
+            v == null
+                ? settings.copyWith(clearLocale: true)
+                : settings.copyWith(locale: v),
+          ),
         ),
       ],
     );

@@ -36,14 +36,6 @@ class _RuledTextFieldState extends State<RuledTextField> {
     _scrollController.addListener(_onScroll);
   }
 
-  @override
-  void didUpdateWidget(RuledTextField old) {
-    super.didUpdateWidget(old);
-    if (old.fontSize != widget.fontSize) {
-      _metrics.updateConfig(fontSize: widget.fontSize);
-    }
-  }
-
   void _onScroll() {
     _metrics.setScrollOffset(_scrollController.offset);
   }
@@ -65,6 +57,12 @@ class _RuledTextFieldState extends State<RuledTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final textScaler = MediaQuery.textScalerOf(context);
+    _metrics.updateConfig(
+      fontSize: widget.fontSize,
+      textScaler: textScaler,
+    );
+
     return AnimatedBuilder(
       animation: _metrics,
       builder: (context, _) {

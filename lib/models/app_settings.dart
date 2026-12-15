@@ -23,6 +23,7 @@ class AppSettings {
     double? defaultFontSize,
     String? themeMode,
     String? locale,
+    bool clearLocale = false,
   }) {
     return AppSettings(
       showRuledLines: showRuledLines ?? this.showRuledLines,
@@ -30,7 +31,9 @@ class AppSettings {
       ruledLineThickness: ruledLineThickness ?? this.ruledLineThickness,
       defaultFontSize: defaultFontSize ?? this.defaultFontSize,
       themeMode: themeMode ?? this.themeMode,
-      locale: locale ?? this.locale,
+      // copyWith の null 引数は「変更なし」を意味するため、
+      // locale を null（システムに従う）に戻す場合は clearLocale を使う
+      locale: clearLocale ? null : (locale ?? this.locale),
     );
   }
 
