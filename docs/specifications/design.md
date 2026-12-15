@@ -630,3 +630,22 @@ export 'native.dart' if (dart.library.js_interop) 'web.dart'
 |-----------------|-----|---------|
 | Android | `jp.osdn.gokigen.memo.simple` | `android/app/build.gradle.kts`（namespace, applicationId）、`MainActivity.kt`（package） |
 | Linux | `jp.osdn.gokigen.memo.simple` | `linux/CMakeLists.txt`（APPLICATION_ID） |
+
+### 7.5 データの格納場所
+
+`getApplicationDocumentsDirectory()`（path_provider パッケージ）の仕様に基づく格納場所:
+
+| プラットフォーム | メモ DB（drift/SQLite） | 設定・並び順（shared_preferences） |
+|-----------------|------------------------|-----------------------------------|
+| Windows | `C:\Users\[user_name]\Documents\gokigen_memo.sqlite`（OneDrive 等のドキュメントフォルダ移動設定に従う） | `%APPDATA%\com.gokigen\gokigen_memo\shared_preferences.json` |
+| Android | `/data/user/0/[package_name]/app_flutter/gokigen_memo.sqlite` | 同上のディレクトリ内（`SharedPreferences` 形式） |
+| Web | ブラウザの IndexedDB（DB 名: `gokigen_memo`、`WasmDatabase.open`） | ブラウザの localStorage |
+
+ネイティブ（Windows / Linux / Android）は `data/connection/native.dart` の
+`getApplicationDocumentsDirectory()` + `gokigen_memo.sqlite`、
+Web は `data/connection/web.dart` の `WasmDatabase.open(databaseName: 'gokigen_memo')`
+で決定される。shared_preferences の保存先はプラットフォーム標準のストア
+（Windows: `%APPDATA%\<AppUserModelID>\shared_preferences.json`、
+Android: アプリ内部の SharedPreferences ファイル）。
+Windows の AppUserModelID `com.gokigen` は exe のバージョン情報
+（`windows/runner/Runner.rc` の `CompanyName`）に由来する。

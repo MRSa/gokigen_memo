@@ -140,6 +140,18 @@ gokigen_memo は、テキストメモの作成・管理を行うクロスプラ�
 | locale | String? | 手動指定言語（null: システム。「システムに従う」選択時は null にリセットされる） |
 | sortOrder | String | メモ一覧の並び順（SortOrder の名前文字列。デフォルト: "updatedAtDesc"。shared_preferences に保存され再起動後も保持） |
 
+### データの格納場所
+
+`getApplicationDocumentsDirectory()`（path_provider）の仕様に基づく格納場所:
+
+| プラットフォーム | メモ DB（drift/SQLite） | 設定・並び順（shared_preferences） |
+|-----------------|------------------------|-----------------------------------|
+| Windows | `C:\Users\[user_name]\Documents\gokigen_memo.sqlite` | `%APPDATA%\com.gokigen\gokigen_memo\shared_preferences.json` |
+| Android | `/data/user/0/[package_name]/app_flutter/gokigen_memo.sqlite` | 同上のディレクトリ内 |
+| Web | ブラウザ IndexedDB（DB 名: `gokigen_memo`） | ブラウザ localStorage |
+
+詳細は design.md 7.5 節を参照。
+
 ## 6. UI 仕様
 
 ### 6.1 画面構成

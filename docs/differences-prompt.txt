@@ -40,6 +40,18 @@ docs/prompt 以下の文書は初期状態の情報のため更新していま�
     UnimplementedError を送出し画面が空になるため削除した
     （provider パッケージの ProxyProvider は create を遅延実行しない）
 
+== データの格納場所 ==
+- 初期ドキュメントでは SQLite DB ファイルの格納場所が記載されていなかったため、
+  design.md 7.5 節・specification.md データモデル節に追記した。
+  getApplicationDocumentsDirectory()（path_provider）の仕様に基づく:
+  - Windows: C:\Users\[user_name]\Documents\gokigen_memo.sqlite
+    （OneDrive によるドキュメントフォルダ移動設定に従う）
+  - Android: /data/user/0/[package_name]/app_flutter/gokigen_memo.sqlite
+  - Web: ブラウザ IndexedDB（DB 名 gokigen_memo）
+  - 設定・並び順は shared_preferences（Windows では
+    %APPDATA%\com.gokigen\gokigen_memo\shared_preferences.json。
+    AppUserModelID com.gokigen は Runner.rc の CompanyName に由来）
+
 == ファイルサイズ ==
 - 「1 ファイル 100 行以内」の指針は一部ファイルで超過
   （memo_provider 129 / memo_list_screen 121 / ruled_line_metrics 115 /
