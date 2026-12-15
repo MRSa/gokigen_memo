@@ -95,7 +95,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get renameTitle => '題名を変更';
 
   @override
+  String get editTitle => '題名編集';
+
+  @override
   String get restore => '復元';
+
+  @override
+  String get restoreConfirmTitle => '復元しますか？';
+
+  @override
+  String restoreConfirmMessage(Object title) {
+    return '「$title」をゴミ箱から復元します。';
+  }
 
   @override
   String get deleteToTrash => 'ゴミ箱に移動';

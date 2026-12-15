@@ -58,6 +58,18 @@ class GokigenMemoApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => SettingsProvider(settingsRepo)..load(),
         ),
+        // 設定の読み込み完了後に、保存済みの並び順をメモ一覧へ反映する
+        ChangeNotifierProxyProvider<SettingsProvider, MemoProvider>(
+          create: (_) => throw UnimplementedError(),
+          update: (_, settingsProvider, memoProvider) {
+            final saved = settingsProvider.settings.sortOrder;
+            if (memoProvider != null &&
+                memoProvider.sortOrder.name != saved) {
+              memoProvider.setSortOrder(SortOrderCodec.fromName(saved));
+            }
+            return memoProvider!;
+          },
+        ),
         ChangeNotifierProvider(create: (_) => EditorProvider()),
       ],
       child: Consumer<SettingsProvider>(

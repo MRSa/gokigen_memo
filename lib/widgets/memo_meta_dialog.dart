@@ -18,7 +18,7 @@ Future<void> showMemoMetaDialog(
   final result = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(l10n.title),
+      title: Text(l10n.editTitle),
       content: SizedBox(
         width: 400,
         child: Column(

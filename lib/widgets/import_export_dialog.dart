@@ -70,9 +70,9 @@ class _ImportExportDialog extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     try {
       await action();
-      messenger.showSnackBar(SnackBar(content: Text(l10n.exportSuccess), duration: Duration(microseconds: 750)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.exportSuccess), duration: Duration(microseconds: 1500)));
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.exportFailed), duration: Duration(microseconds: 1500)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.exportFailed), duration: Duration(microseconds: 2000)));
     }
   }
 
@@ -100,11 +100,11 @@ class _ImportExportDialog extends StatelessWidget {
       } catch (_) {
         // 1ファイルでも失敗したら失敗として通知する
         if (!context.mounted) return;
-        messenger.showSnackBar(SnackBar(content: Text(l10n.importFailed), duration: Duration(microseconds: 1500)));
+        messenger.showSnackBar(SnackBar(content: Text(l10n.importFailed), duration: Duration(microseconds: 2000)));
         return;
       }
     }
     if (!context.mounted) return;
-    messenger.showSnackBar(SnackBar(content: Text(l10n.importSuccess(imported)), duration: Duration(microseconds: 750)));
+    messenger.showSnackBar(SnackBar(content: Text(l10n.importSuccess(imported)), duration: Duration(microseconds: 1500)));
   }
 }

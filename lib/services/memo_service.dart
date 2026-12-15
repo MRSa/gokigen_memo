@@ -53,6 +53,9 @@ class MemoService {
 
   Future<void> emptyTrash() => _repo.emptyTrash();
 
+  /// メモ一覧の並び順を永続化する（shared_preferences）
+  Future<void> saveSortOrder(String name) => _repo.saveSortOrder(name);
+
   Future<List<Memo>> getMemoList({SortOrder order = SortOrder.updatedAtDesc}) =>
       _repo.getMemoList(order: order);
 

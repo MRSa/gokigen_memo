@@ -8,10 +8,13 @@ class MemoProvider extends ChangeNotifier {
   List<Memo> _memoList = [];
   List<Memo> _trashList = [];
   Memo? _currentMemo;
-  SortOrder _sortOrder = SortOrder.updatedAtDesc;
+  SortOrder _sortOrder;
   bool _showTrash = false;
 
-  MemoProvider(this._service);
+  /// initialSortOrder: 起動時に復元する並び順（shared_preferences に保存済みの値）
+  MemoProvider(this._service,
+      {SortOrder initialSortOrder = SortOrder.updatedAtDesc})
+      : _sortOrder = initialSortOrder;
 
   List<Memo> get memoList => _memoList;
   List<Memo> get trashList => _trashList;
@@ -32,6 +35,8 @@ class MemoProvider extends ChangeNotifier {
 
   Future<void> setSortOrder(SortOrder order) async {
     _sortOrder = order;
+    // 並び順を永続化し、再起動後も同じ並び順で起動するようにする
+    await _service.saveSortOrder(order.codecName);
     await loadMemoList();
   }
 
@@ -85,11 +90,21 @@ class MemoProvider extends ChangeNotifier {
 
   Future<void> restoreMemo(String id) async {
     await _service.restoreMemo(id);
+    if (_currentMemo?.id == id) {
+      // 復元したメモが現在表示中なら、ゴミ箱一覧から外れて
+      // 通常一覧の先頭になるため、現在のメモを再読み込みする
+      _currentMemo = await _service.getById(id);
+    }
     await loadMemoList();
   }
 
   Future<void> hardDeleteMemo(String id) async {
     await _service.hardDeleteMemo(id);
+    if (_currentMemo?.id == id) {
+      // 現在表示中のメモを完全に削除した場合、次の最新メモを表示
+      final memos = await _service.getMemoList(order: _sortOrder);
+      _currentMemo = memos.isNotEmpty ? memos.first : await _service.createMemo();
+    }
     await loadMemoList();
   }
 

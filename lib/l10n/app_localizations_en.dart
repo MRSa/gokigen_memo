@@ -95,7 +95,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get renameTitle => 'Rename';
 
   @override
+  String get editTitle => 'Edit Title';
+
+  @override
   String get restore => 'Restore';
+
+  @override
+  String get restoreConfirmTitle => 'Restore this memo?';
+
+  @override
+  String restoreConfirmMessage(Object title) {
+    return 'Restore \"$title\" from the trash.';
+  }
 
   @override
   String get deleteToTrash => 'Move to Trash';

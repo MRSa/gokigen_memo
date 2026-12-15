@@ -4,19 +4,14 @@ import 'package:material_ui/material_ui.dart';
 class RuledLineMetrics extends ChangeNotifier 
 {
    RuledLineMetrics({
-    required double fontSize, 
-    String? fontFamily, 
-    double textHeightMultiplier = 1.5, 
-    double lineOffsetRatio = -0.2, 
-    double topPadding = 0.0, 
-    TextScaler textScaler = TextScaler.noScaling,
-  }) : _fontSize = fontSize,
-  _fontFamily = fontFamily,
-  _textHeightMultiplier = textHeightMultiplier, 
-  _lineOffsetRatio = lineOffsetRatio, 
-  _topPadding = topPadding, 
-  _textScaler = textScaler {
-  _recalculateLineHeight(); 
+    required this._fontSize,
+    this._fontFamily,
+    this._textHeightMultiplier = 1.5,
+    this._lineOffsetRatio = -0.2,
+    this._topPadding = 0.0,
+    this._textScaler = TextScaler.noScaling,
+  }) {
+  _recalculateLineHeight();
   }
 
   double _fontSize;
@@ -24,7 +19,7 @@ class RuledLineMetrics extends ChangeNotifier
   double _textHeightMultiplier;
   double _lineOffsetRatio;
   double _topPadding;
-  TextScaler _textScaler; 
+  TextScaler _textScaler;
   double _scrollOffset = 0;
   late double _lineHeight;
   double get fontSize => _fontSize;

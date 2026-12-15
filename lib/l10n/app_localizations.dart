@@ -257,11 +257,29 @@ abstract class AppLocalizations {
   /// **'Rename'**
   String get renameTitle;
 
+  /// No description provided for @editTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Title'**
+  String get editTitle;
+
   /// No description provided for @restore.
   ///
   /// In en, this message translates to:
   /// **'Restore'**
   String get restore;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this memo?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore \"{title}\" from the trash.'**
+  String restoreConfirmMessage(Object title);
 
   /// No description provided for @deleteToTrash.
   ///

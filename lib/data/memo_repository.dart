@@ -1,9 +1,20 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import '../models/memo.dart';
 import '../utils/constants.dart';
 import 'memo_dao.dart';
 
 enum SortOrder { updatedAtDesc, createdAtDesc, titleAsc }
+
+/// SortOrder の名前文字列 ⇔ enum 変換（永続化用）
+extension SortOrderCodec on SortOrder {
+  String get codecName => name;
+
+  static SortOrder fromName(String? name) => SortOrder.values.firstWhere(
+        (o) => o.name == name,
+        orElse: () => SortOrder.updatedAtDesc,
+      );
+}
 
 class MemoRepository {
   final MemoDao _dao;
@@ -46,6 +57,12 @@ class MemoRepository {
   Future<void> importMemo(Memo memo) => _dao.create(memo);
 
   Future<void> emptyTrash() => _dao.emptyTrash();
+
+  /// メモ一覧の並び順を shared_preferences に保存する
+  Future<void> saveSortOrder(String name) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('memo_sort_order', name);
+  }
 
   Future<List<Memo>> getMemoList({
     SortOrder order = SortOrder.updatedAtDesc,

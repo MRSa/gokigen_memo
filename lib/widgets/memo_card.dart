@@ -10,11 +10,14 @@ class MemoCard extends StatelessWidget {
     required this.memo,
     required this.onTap,
     required this.onLongPress,
+    this.onMoveToTrash,
   });
 
   final Memo memo;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
+  /// 「ゴミ箱に移動」アイコンのコールバック。null の場合はアイコンを表示しない
+  final VoidCallback? onMoveToTrash;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +45,13 @@ class MemoCard extends StatelessWidget {
                   ),
                   if (memo.isDeleted)
                     const Icon(Icons.delete_outline, size: 18),
+                  if (onMoveToTrash != null)
+                    IconButton(
+                      icon: const Icon(Icons.delete_outline, size: 18),
+                      tooltip: l10n.deleteToTrash,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: onMoveToTrash,
+                    ),
                 ],
               ),
               if (memo.subtitle != null && memo.subtitle!.isNotEmpty)
