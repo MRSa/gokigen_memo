@@ -71,6 +71,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
+  String get untitled => 'no title';
+
+  @override
   String get understand => 'OK';
 
   @override

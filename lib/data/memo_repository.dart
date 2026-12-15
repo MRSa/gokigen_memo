@@ -22,11 +22,11 @@ class MemoRepository {
 
   MemoRepository(this._dao);
 
-  Future<Memo> createMemo() async {
+  Future<Memo> createMemo({String title = ''}) async {
     final now = DateTime.now();
     return _dao.create(Memo(
       id: _uuid.v4(),
-      title: AppConstants.kDefaultTitle,
+      title: title.isEmpty ? AppConstants.kDefaultTitle : title,
       content: '',
       createdAt: now,
       updatedAt: now,

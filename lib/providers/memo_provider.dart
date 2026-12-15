@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/memo_repository.dart';
 import '../models/memo.dart';
 import '../services/memo_service.dart';
+import '../utils/constants.dart';
 
 class MemoProvider extends ChangeNotifier {
   final MemoService _service;
@@ -45,8 +46,8 @@ class MemoProvider extends ChangeNotifier {
     await loadMemoList();
   }
 
-  Future<Memo> createMemo() async {
-    final memo = await _service.createMemo();
+  Future<Memo> createMemo({String title = ''}) async {
+    final memo = await _service.createMemo(title: title);
     _currentMemo = memo;
     await loadMemoList();
     return memo;
@@ -88,7 +89,9 @@ class MemoProvider extends ChangeNotifier {
     if (_currentMemo?.id == id) {
       // 現在表示中のメモをゴミ箱に移動した場合、次の最新メモを表示
       final memos = await _service.getMemoList(order: _sortOrder);
-      _currentMemo = memos.isNotEmpty ? memos.first : await _service.createMemo();
+      _currentMemo = memos.isNotEmpty
+          ? memos.first
+          : await _service.createMemo(title: AppConstants.kDefaultTitle);
     }
     await loadMemoList();
   }
@@ -108,7 +111,9 @@ class MemoProvider extends ChangeNotifier {
     if (_currentMemo?.id == id) {
       // 現在表示中のメモを完全に削除した場合、次の最新メモを表示
       final memos = await _service.getMemoList(order: _sortOrder);
-      _currentMemo = memos.isNotEmpty ? memos.first : await _service.createMemo();
+      _currentMemo = memos.isNotEmpty
+          ? memos.first
+          : await _service.createMemo(title: AppConstants.kDefaultTitle);
     }
     await loadMemoList();
   }

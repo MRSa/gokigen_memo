@@ -28,6 +28,7 @@
   },
   "ok": "OK",
   "cancel": "Cancel",
+  "untitled": "no title",
   "understand": "OK",
   "noMemos": "No memos",
   "sortUpdatedAt": "By Updated",

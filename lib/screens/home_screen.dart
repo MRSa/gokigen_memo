@@ -1,5 +1,6 @@
 ﻿import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/memo_provider.dart';
 import '../utils/shortcuts.dart';
 import 'home_app_bar_actions.dart';
@@ -26,9 +27,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _initMemo() async {
     final provider = context.read<MemoProvider>();
     if (provider.currentMemo == null) {
-      final memo = await provider.getLastEditedMemo() ??
-          await provider.createMemo();
-      provider.selectMemo(memo.id);
+      final memo = await provider.getLastEditedMemo();
+      if (!mounted) return;
+      final created = memo == null
+          ? await provider.createMemo(
+              title: AppLocalizations.of(context).untitled)
+          : null;
+      provider.selectMemo((created ?? memo!).id);
     }
     if (mounted) setState(() => _initialized = true);
   }

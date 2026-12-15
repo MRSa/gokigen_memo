@@ -209,6 +209,12 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get cancel;
 
+  /// No description provided for @untitled.
+  ///
+  /// In en, this message translates to:
+  /// **'no title'**
+  String get untitled;
+
   /// No description provided for @understand.
   ///
   /// In en, this message translates to:

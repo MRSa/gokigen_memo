@@ -119,7 +119,7 @@ gokigen_memo は、テキストメモの作成・管理を行うクロスプラ�
 | フィールド | 型 | 説明 |
 |-----------|------|------|
 | id | UUID (String) | 一意 ID |
-| title | String | 題名（必須、デフォルト: "無題"） |
+| title | String | 題名（必須、デフォルト: 言語依存の「無題」/ "no title"、l10n: untitled） |
 | subtitle | String? | サブタイトル |
 | description | String? | 説明 |
 | content | String | 本文（最大 256,000 文字） |
