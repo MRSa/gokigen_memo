@@ -121,6 +121,15 @@ class MemoProvider extends ChangeNotifier {
   /// ゴミ箱内のメモをすべて完全に削除
   Future<void> emptyTrash() async {
     await _service.emptyTrash();
+    if (_currentMemo != null) {
+      // 表示中のメモがゴミ箱から消えるため、通常メモを表示に切り替える
+      final memos = await _service.getMemoList(order: _sortOrder);
+      _currentMemo = memos.isNotEmpty
+          ? memos.first
+          : await _service.createMemo(title: AppConstants.kDefaultTitle);
+    }
+    // 空になったゴミ箱表示から通常のメモ一覧へ切り替える
+    _showTrash = false;
     await loadMemoList();
   }
 

@@ -34,7 +34,7 @@ class _LicenseTile extends StatelessWidget {
               width: 48,
               height: 48,
             ),
-            applicationLegalese: '© 2026- Gokigen Project',
+            applicationLegalese: '© 2026- GOKIGEN Project.',
           ),
         );
       },
