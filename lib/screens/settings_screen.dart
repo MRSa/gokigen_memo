@@ -30,7 +30,7 @@ class _LicenseTile extends StatelessWidget {
             applicationName: l10n.appTitle,
             applicationVersion: version,
             applicationIcon: Image.asset(
-              'images/memo_icon.svg',
+              'images/memo_icon.png',
               width: 48,
               height: 48,
             ),
