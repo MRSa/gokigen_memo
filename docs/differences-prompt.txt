@@ -67,6 +67,12 @@ docs/prompt 以下の文書は初期状態の情報のため更新していま�
     %APPDATA%\com.gokigen\gokigen_memo\shared_preferences.json。
     AppUserModelID com.gokigen は Runner.rc の CompanyName に由来）
 
+== ライセンスページ ==
+- applicationVersion をハードコード '1.0.0' から pubspec.yaml の version
+  （package_info_plus の PackageInfo.fromPlatform().version、現在 1.0.1）に変更。
+- applicationIcon に images/memo_icon.svg を設定（pubspec.yaml の assets に
+  images/memo_icon.svg を追加、package_info_plus ^10.2.2 を依存追加）。
+
 == ファイルサイズ ==
 - 「1 ファイル 100 行以内」の指針は一部ファイルで超過
   （memo_provider 129 / memo_list_screen 121 / ruled_line_metrics 115 /

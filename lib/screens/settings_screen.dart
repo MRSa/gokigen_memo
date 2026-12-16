@@ -1,4 +1,5 @@
 ﻿import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../models/app_settings.dart';
@@ -15,16 +16,28 @@ class _LicenseTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return ListTile(
-      leading: const Icon(Icons.description_outlined),
-      title: Text(l10n.licenses),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => showLicensePage(
-        context: context,
-        applicationName: l10n.appTitle,
-        applicationVersion: '1.0.0',
-        applicationLegalese: '© 2026 gokigen_memo',
-      ),
+    return FutureBuilder<PackageInfo>(
+      // pubspec.yaml の version（versionName）をライセンスページに表示する
+      future: PackageInfo.fromPlatform(),
+      builder: (context, snapshot) {
+        final version = snapshot.data?.version ?? '';
+        return ListTile(
+          leading: const Icon(Icons.description_outlined),
+          title: Text(l10n.licenses),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => showLicensePage(
+            context: context,
+            applicationName: l10n.appTitle,
+            applicationVersion: version,
+            applicationIcon: Image.asset(
+              'images/memo_icon.png',
+              width: 48,
+              height: 48,
+            ),
+            applicationLegalese: '© 2026- GOKIGEN Project.',
+          ),
+        );
+      },
     );
   }
 }
