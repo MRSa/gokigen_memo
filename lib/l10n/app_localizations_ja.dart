@@ -250,6 +250,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get licenses => 'ライセンス';
 
   @override
+  String get manual => '操作マニュアル';
+
+  @override
   String get fontSmaller => '文字を小さく';
 
   @override
