@@ -171,6 +171,8 @@ lib/
 
 ## ドキュメント
 
+- [操作マニュアル（日本語）](docs/manual_ja.md) — エンドユーザー向け操作説明
+- [User Manual (English)](docs/manual_en.md) — End-user operation manual
 - [仕様書](docs/specifications/specification.md) — 機能仕様・データモデル・UI 仕様
 - [設計書](docs/specifications/design.md) — アーキテクチャ・ファイル構造・依存関係図
 - [作成プロンプト](docs/prompt/) — Phase 0〜6 の段階的実装プロンプト
