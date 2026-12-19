@@ -104,7 +104,7 @@ Memos are deleted using a "soft delete" approach. Memos moved to the Trash remai
 - Tap the trash icon on a memo card in the list, or the trash icon in the AppBar, to move the memo to the Trash after a confirmation dialog.
 - Tap the header of the memo list dialog (the "Memo List (count)" title) to switch to the **Trash view**.
 
-![Trash view](../images/ss-memo05.png)
+![Trash view](../images/ss-memo17.png)
 
 ### Restoring or Permanently Deleting from Trash
 
@@ -160,6 +160,7 @@ With the theme set to Dark, the entire editor is displayed in a dark theme.
 | Theme | Light / Dark / Follow system |
 | Display Language | Japanese / English / Follow system |
 | Reset All Settings | Restore all settings to their defaults |
+| User Manual | Open the user manual (GitHub) in a browser, in the language matching the display language |
 | Licenses | View third-party licenses |
 
 ---

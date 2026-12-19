@@ -252,6 +252,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get licenses => 'Licenses';
 
   @override
+  String get manual => 'User Manual';
+
+  @override
   String get fontSmaller => 'Decrease Font Size';
 
   @override

@@ -1,6 +1,7 @@
 ﻿import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../models/app_settings.dart';
 import '../providers/settings_provider.dart';
@@ -69,6 +70,42 @@ class _ResetSettingsTile extends StatelessWidget {
   }
 }
 
+/// 操作マニュアル（GitHub）を開くタイル
+class _ManualTile extends StatelessWidget {
+  const _ManualTile();
+
+  static const _manualUrlJa =
+      'https://github.com/MRSa/gokigen_memo/blob/main/docs/manual_ja.md';
+  static const _manualUrlEn =
+      'https://github.com/MRSa/gokigen_memo/blob/main/docs/manual_en.md';
+
+  Future<void> _open(BuildContext context) async {
+    // 表示言語に合わせてマニュアルの URL を切り替える
+    final url = Localizations.localeOf(context).languageCode == 'ja'
+        ? _manualUrlJa
+        : _manualUrlEn;
+    try {
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(url)),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ListTile(
+      leading: const Icon(Icons.menu_book_outlined),
+      title: Text(l10n.manual),
+      trailing: const Icon(Icons.open_in_new),
+      onTap: () => _open(context),
+    );
+  }
+}
+
 /// 設定画面
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -88,6 +125,8 @@ class SettingsScreen extends StatelessWidget {
           SettingsThemeSection(),
           SizedBox(height: 24),
           _ResetSettingsTile(),
+          SizedBox(height: 24),
+          _ManualTile(),
           SizedBox(height: 24),
           _LicenseTile(),
         ],

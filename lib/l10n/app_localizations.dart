@@ -551,6 +551,12 @@ abstract class AppLocalizations {
   /// **'Licenses'**
   String get licenses;
 
+  /// No description provided for @manual.
+  ///
+  /// In en, this message translates to:
+  /// **'User Manual'**
+  String get manual;
+
   /// No description provided for @fontSmaller.
   ///
   /// In en, this message translates to:

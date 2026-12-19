@@ -88,6 +88,7 @@
   "emptyTrashConfirmTitle": "ゴミ箱を空にしますか？",
   "emptyTrashConfirmMessage": "ゴミ箱内のメモがすべて完全に削除されます。",
   "licenses": "ライセンス",
+  "manual": "操作マニュアル",
   "fontSmaller": "文字を小さく",
   "fontLarger": "文字を大きく",
   "font": "フォントサイズ",
